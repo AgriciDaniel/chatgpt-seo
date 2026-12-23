@@ -53,12 +53,12 @@ SEO-pro by Daniel Agrici brings focused SEO workflows to the conversation: inspe
 ## Quick start
 
 1. [Download SEO-pro 0.2.16](downloads/ai-marketing-hub-seo-0.2.16.zip), then choose **View raw** on GitHub's file page. Use this plugin ZIP, not GitHub's source-code ZIP.
-2. In ChatGPT, open **Plugins**, choose **Add**, then **Upload plugin archive**. Upload the ZIP and choose **Add plugin**.
-3. Open the plugin's settings and choose **Install plugin**.
-4. Choose **Try in chat**, or start a new chat with **SEO-pro** selected.
+2. Open ChatGPT on the web, open **Plugins**, select **Add ZIP file** and choose the ZIP.
+3. If ChatGPT asks you to install the plugin, confirm it.
+4. Start a new chat and mention **@SEO-pro**. For audits and file exports, choose **Medium** or higher as the reasoning level, because file work and the built-in browser need it.
 5. Paste a public page URL or attach a draft/export, then ask one of the questions below.
 
-The upload option and available tools depend on your ChatGPT account and workspace. If the option is unavailable, see [installation help](docs/INSTALL.md). Downloading this repository does not install the plugin. No separate SEO account, API key, or Google connection is required.
+Your copy does not receive updates by itself. For a new version, download the new ZIP and upload it again. The upload option and available tools depend on your ChatGPT account and workspace. If the option is unavailable, see [installation help](docs/INSTALL.md). Downloading this repository does not install the plugin. No separate SEO account, API key, or Google connection is required.
 
 ## Choose your quest
 
