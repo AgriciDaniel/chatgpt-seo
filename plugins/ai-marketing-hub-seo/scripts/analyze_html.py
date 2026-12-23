@@ -29,6 +29,7 @@ class Inspector(HTMLParser):
         self.canonicals = []
         self.hreflang = []
         self.robots = {}
+        self.data_nosnippet = 0
         self.headings = []
         self.images = []
         self.links = []
@@ -52,6 +53,8 @@ class Inspector(HTMLParser):
             return
         if self.suppressed:
             return
+        if tag in ('span', 'div', 'section') and 'data-nosnippet' in a:
+            self.data_nosnippet += 1
         if tag == 'svg':
             self.svg_depth += 1
         if tag == 'html':
@@ -181,11 +184,14 @@ def analyze_html(html, url):
     robot_tokens = {token.lower() for values in inspector.robots.values() for value in values
                     for token in re.split(r'[\s,;]+', value)}
     noindex = bool(robot_tokens.intersection({'noindex', 'none'}))
+    # https://developers.google.com/search/docs/crawling-indexing/robots-meta-tag (read 2026-12-23)
+    snippet_rules = sorted({re.sub(r'\s', '', rule) for values in inspector.robots.values() for value in values
+                            for rule in re.findall(r'\bnosnippet\b|\bmax-snippet\s*:\s*\d+', value.lower())})
     text = clean(' '.join(inspector.visible))
     findings = []
     evidence_pointers = {
         'TITLE_REVIEW': '/titles', 'DESCRIPTION_REVIEW': '/descriptions',
-        'CANONICAL_REVIEW': '/canonicals', 'NOINDEX_REVIEW': '/robots',
+        'CANONICAL_REVIEW': '/canonicals', 'NOINDEX_REVIEW': '/robots', 'SNIPPET_LIMIT_REVIEW': '/snippet_controls',
         'H1_REVIEW': '/headings', 'SOURCE_CONTENT_UNAVAILABLE': '/visible_word_count',
         'IMAGE_ALT_REVIEW': '/images', 'JSON_LD_SYNTAX': '/json_ld',
     }
@@ -220,6 +226,10 @@ def analyze_html(html, url):
         add('NOINDEX_REVIEW', 'high', 'A noindex or none meta directive is present',
             'Confirm indexing intent and inspect response headers and crawler-specific controls',
             intent_confirmation_required=True)
+    if snippet_rules or inspector.data_nosnippet:
+        add('SNIPPET_LIMIT_REVIEW', 'medium', 'A rule limits the text that search results may show',
+            'Confirm the limit is intended. For Google, nosnippet and max-snippet also limit use in AI Overviews and AI Mode',
+            intent_confirmation_required=True)
     if len([h for h in inspector.headings if h['level'] == 1]) != 1:
         add('H1_REVIEW', 'info', 'The source does not contain exactly one H1',
             'Review the heading structure for clarity; this is not evidence of a ranking penalty')
@@ -242,6 +252,7 @@ def analyze_html(html, url):
         'titles': inspector.titles, 'descriptions': inspector.descriptions,
         'canonicals': [urljoin(base, x) if x else '' for x in inspector.canonicals],
         'robots': inspector.robots, 'noindex_observed': noindex,
+        'snippet_controls': {'rules': snippet_rules, 'data_nosnippet_elements': inspector.data_nosnippet},
         'headings': inspector.headings, 'hreflang': [
             {**x, 'url': urljoin(base, x['url']) if x['url'] else ''} for x in inspector.hreflang],
         'lang': inspector.lang, 'viewport': inspector.viewport,

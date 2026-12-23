@@ -7,6 +7,9 @@ from collections import defaultdict
 from seo_io import read_json, run
 from url_values import absolute_url
 
+# Google ignores these reserved codes when they are used as a region:
+# https://developers.google.com/search/docs/specialty/international/localized-versions (read 2026-12-23)
+RESERVED_REGIONS = {'uk': 'GB', 'eu': None, 'un': None}
 TAG = re.compile(r'^(?:x-default|[a-z]{2}(?:-[a-z]{4})?(?:-[a-z]{2})?)$', re.I)
 
 
@@ -26,6 +29,10 @@ def validate_hreflang(data):
             findings.append({'code': 'invalid_language_tag_syntax', 'row': index, 'value': tag})
             continue
         tag = tag.lower()
+        region = tag.rsplit('-', 1)[-1] if '-' in tag else None
+        if region in RESERVED_REGIONS:
+            findings.append({'code': 'reserved_region_code', 'row': index, 'value': row['language'],
+                             'suggested_region': RESERVED_REGIONS[region]})
         if tag in clusters[source]:
             findings.append({'code': 'duplicate_annotation' if clusters[source][tag] == target else 'conflicting_language_target',
                              'row': index, 'source_url': source, 'language': tag})
@@ -48,7 +55,7 @@ def validate_hreflang(data):
             'cluster_consistency_scope': 'observed_pairs_only',
             'url_keys': url_keys,
             'limitations': ['Comparison URLs normalize scheme and hostname case and default ports, omit fragments and preserve path/query case',
-                            'Language/region syntax is checked, not ISO registry membership',
+                            'Language/region syntax and the reserved regions UK, EU and UN are checked, not ISO registry membership',
                             'Annotations missing from this sample may exist in another implementation method',
                             'Complete connected-cluster locale-set consistency is not checked; no findings does not prove a complete cluster',
                             'Targets were not fetched; HTTP status, canonical and indexability are unknown',
