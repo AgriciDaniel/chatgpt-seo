@@ -33,6 +33,7 @@ before date-sensitive claims. For a quantitative diagnostic, read
 Read only the resources needed for the selected part of this task:
 
 - [control regression retesting](../../references/technical-checks.md).
+- [weekly check prompt](../../assets/weekly-check-prompt.md), when the user wants a repeating check.
 
 ## Workflow
 
@@ -41,7 +42,7 @@ Read only the resources needed for the selected part of this task:
 3. Compare metadata, index controls, canonicals, hreflang, headings, images, links, structured-data fingerprints and content heuristics.
 4. Validate suspected control regressions against the intended change. Small HTML formatting changes and raw hashes are not automatically SEO defects.
 5. Keep traffic/ranking comparisons separately scoped to comparable dates and filters. Do not infer causation from a snapshot difference.
-6. Provide a retest and recovery sequence if a regression is evidenced. If ongoing monitoring is requested, use a supported scheduler only within the user's explicit scope.
+6. Provide a retest and recovery sequence if a regression is evidenced. If ongoing monitoring is requested, give the weekly check prompt filled in with the user's pages. Schedule it only when the user asks for that.
 
 ## Deliverable
 

@@ -1,4 +1,4 @@
 interface:
   display_name: "Get started"
-  short_description: "Get started with evidence and next actions"
-  default_prompt: "Use $get-started to help with my get started task."
+  short_description: "Pick a first SEO task"
+  default_prompt: "I have a website and want more search traffic. What can we start with today?"

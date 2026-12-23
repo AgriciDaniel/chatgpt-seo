@@ -1,4 +1,4 @@
 interface:
   display_name: "Maps analysis"
-  short_description: "Maps analysis with evidence and next actions"
-  default_prompt: "Use $seo-maps to help with my maps analysis task."
+  short_description: "Read a map ranking grid"
+  default_prompt: "Explain this map ranking grid. Where are we weak, and what was not measured?"

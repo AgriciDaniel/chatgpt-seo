@@ -24,6 +24,24 @@ class SkillInstructionTests(unittest.TestCase):
             with self.subTest(skill=path.parent.name):
                 self.assertIn('If a skill-resource reader fails', path.read_text())
 
+    def test_skill_cards_show_a_plain_example_request(self):
+        prompts = []
+        for path in SKILLS:
+            card = (path.parent / 'agents/openai.yaml').read_text()
+            prompt = re.search(r'^  default_prompt: "(.*)"$', card, re.M).group(1)
+            with self.subTest(skill=path.parent.name):
+                self.assertNotRegex(prompt, r'[$@]')
+                self.assertNotIn('to help with my', prompt)
+                self.assertNotIn('with evidence and next actions', card)
+                self.assertLessEqual(len(prompt), 128)
+            prompts.append(prompt)
+        self.assertEqual(len(prompts), len(set(prompts)))
+
+    def test_weekly_check_prompt_is_offered_by_the_comparison_skill(self):
+        package = SKILLS[0].parents[2]
+        self.assertTrue((package / 'assets/weekly-check-prompt.md').is_file())
+        self.assertIn('weekly-check-prompt.md', (package / 'skills/seo-drift/SKILL.md').read_text())
+
 
 if __name__ == '__main__':
     unittest.main()
