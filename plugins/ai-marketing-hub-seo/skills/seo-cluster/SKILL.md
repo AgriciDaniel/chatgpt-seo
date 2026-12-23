@@ -32,12 +32,12 @@ before date-sensitive claims. For a quantitative diagnostic, read
 
 Read only the resources needed for the selected part of this task:
 
-- [intent, page differentiation and overlap sensitivity](../../references/backlinks-clusters.md).
+- [intent, page differentiation and overlap sensitivity](../../references/clustering.md).
 
 ## Workflow
 
 1. Normalize exact duplicates without erasing distinct intent. Keep measured volume/difficulty separate from generated keyword candidates.
-2. Read [clustering](../../references/clustering.md). With measured SERP URLs, compute or explain overlap for a stated locale, date and top-N sample. Without SERPs label the grouping semantic and provisional.
+2. With measured SERP URLs, compute or explain overlap for a stated locale, date and top-N sample. Without SERPs label the grouping semantic and provisional.
 3. Split mismatched intents/page types even when keywords share words. Avoid one page per minor variant and avoid merging distinct customer tasks.
 4. Check transitive bridge clusters against a representative page/medoid so an A-B and B-C overlap does not automatically justify A-C consolidation.
 5. Map clusters to existing suitable URLs, new page candidates and hub/spoke links. Preserve useful pages; a merge proposal needs content and redirect evidence.

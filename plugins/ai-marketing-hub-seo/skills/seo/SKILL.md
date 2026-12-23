@@ -33,7 +33,7 @@ before date-sensitive claims. For a quantitative diagnostic, read
 Read only the resources needed for the selected part of this task:
 
 - [business-model planning](../../references/strategy-archetypes.md).
-- [a requested FLOW route](../../references/flow-library.md).
+- [a requested FLOW stage](../../references/flow-library.md).
 
 ## Workflow
 

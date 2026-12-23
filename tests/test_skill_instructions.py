@@ -1,5 +1,6 @@
 """Rules that must be in every skill body, because a host may fail to load a reference."""
 
+import json
 import re
 import unittest
 from pathlib import Path
@@ -41,6 +42,27 @@ class SkillInstructionTests(unittest.TestCase):
         package = SKILLS[0].parents[2]
         self.assertTrue((package / 'assets/weekly-check-prompt.md').is_file())
         self.assertIn('weekly-check-prompt.md', (package / 'skills/seo-drift/SKILL.md').read_text())
+
+
+class ReferenceSizeTests(unittest.TestCase):
+    PACKAGE = SKILLS[0].parents[2]
+
+    def test_flow_reference_is_short_and_names_every_catalog_workflow(self):
+        library = (self.PACKAGE / 'references/flow-library.md').read_text()
+        self.assertLess(len(library), 5000)
+        routes = json.loads((self.PACKAGE / 'assets/flow-routes.json').read_text())['routes']
+        for stage, skill in sorted({(x['stage'], x['skill']) for x in routes}):
+            row = next(line for line in library.splitlines() if line.startswith(f'| {stage.title()} |'))
+            with self.subTest(stage=stage, skill=skill):
+                self.assertIn(f'../skills/{skill}/SKILL.md', row)
+        for template in {x['template'] for x in routes}:
+            self.assertIn('../' + template, library)
+        self.assertIn('CC BY 4.0', library)
+
+    def test_topic_clustering_has_one_home(self):
+        homes = [p.name for p in (self.PACKAGE / 'references').glob('*.md')
+                 if re.search(r'^#+ .*(cluster|topic architecture)', p.read_text(), re.I | re.M)]
+        self.assertEqual(homes, ['clustering.md'])
 
 
 if __name__ == '__main__':

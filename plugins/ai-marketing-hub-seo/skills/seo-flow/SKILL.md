@@ -32,11 +32,11 @@ before date-sensitive claims. For a quantitative diagnostic, read
 
 Read only the resources needed for the selected part of this task:
 
-- [all 41 normalized routes](../../references/flow-library.md).
+- [stages, workflows and Win templates](../../references/flow-library.md).
 
 ## Workflow
 
-1. Credit the framework when using it: Framework adapted from Daniel Agrici, CC BY 4.0, https://github.com/AgriciDaniel/flow. Select a requested stage or route from [the 41-route library](../../references/flow-library.md), which normalizes repeated source prompts and preserves the three distinct Win templates.
+1. Credit the framework when using it: Framework adapted from Daniel Agrici, CC BY 4.0, https://github.com/AgriciDaniel/flow. Select the stage and its workflow from [the stage table](../../references/flow-library.md). Open the route catalog only when the user names a route.
 2. Find: establish the business goal, audience, existing evidence and useful search opportunities. Mark missing demand or competitor data explicitly.
 3. Leverage: identify real strengths, original knowledge, existing useful pages and distribution channels. Do not fabricate authority or case studies.
 4. Optimize: select relevant technical, content, local or search-experience changes and their prerequisites. Use the matching bundled workflows for depth.

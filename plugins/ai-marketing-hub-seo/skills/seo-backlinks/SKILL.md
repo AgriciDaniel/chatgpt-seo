@@ -32,7 +32,7 @@ before date-sensitive claims. For a quantitative diagnostic, read
 
 Read only the resources needed for the selected part of this task:
 
-- [link context and compatible comparisons](../../references/backlinks-clusters.md).
+- [link context and compatible comparisons](../../references/backlinks.md).
 
 ## Workflow
 
