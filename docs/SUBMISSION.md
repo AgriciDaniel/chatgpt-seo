@@ -1,7 +1,11 @@
 # OpenAI submission preparation
 
-Prepared on 19 October 2026. Publisher: Daniel Agrici, as an individual.
-Package: `ai-marketing-hub-seo`. Display name: SEO-pro. Version: 0.2.16.
+Prepared on 19 October 2026. Version updated on 24 December 2026.
+Publisher: Daniel Agrici, as an individual.
+Package: `ai-marketing-hub-seo`. Display name: SEO-pro. Version: 0.3.0.
+
+SEO-pro 0.3.0 has not been tested in ChatGPT, and no acceptance record exists for
+it. The only record is for 0.2.16, from 19 October 2026. It does not cover 0.3.0.
 
 ## Description to use
 
@@ -60,7 +64,7 @@ server before the first submission. Source, read 23 December 2026:
 ## Remaining release steps
 
 The repository rollout is complete. Product and policy URLs serve the reviewed
-content without authentication, and the public ZIP matches the local archive.
+content without authentication. In October the public ZIP matched the local archive.
 
 1. Ask OpenAI whether this publisher may submit a skills-only plugin.
 2. Resolve developer identity verification through OpenAI. A support
@@ -68,15 +72,15 @@ content without authentication, and the public ZIP matches the local archive.
 3. Verify that the portal imports the publisher-selected all-available-country
    targeting from `publication.countries: []`. The package has no payment or
    checkout operation. Complete required declarations only with the publisher.
-4. Test the exact saved package in the intended host. Complete OpenAI skill
-   scans and authorized publisher attestations, then submit for review.
+4. Upload 0.3.0 and test that exact saved package in the intended host. Complete
+   OpenAI skill scans and authorized publisher attestations, then submit for review.
 
-The saved private 0.2.16 plugin now has a version-bound
+The saved private 0.2.16 plugin has a version-bound
 [desktop acceptance record](releases/0.2.16.json). The intended organization's
 portal still requires a verified developer identity before creation or upload.
 No public submission draft, skill-scan result, or portal interpretation of
 country targeting is claimed. No legal attestations or submission were made.
 
-The archive is a tested package candidate and the owner's existing private
-ChatGPT plugin was updated. It is not an uploaded, submitted, approved, or
-published OpenAI directory release.
+The 0.2.16 archive is a tested package candidate, and the owner's existing private
+ChatGPT plugin was updated to it. The 0.3.0 archive has local checks only. Neither
+is an uploaded, submitted, approved, or published OpenAI directory release.

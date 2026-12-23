@@ -31,10 +31,12 @@ The other steps follow OpenAI's pages, read on 23 December 2026:
 [Plugins in ChatGPT and Codex](https://help.openai.com/en/articles/20001256-plugins-in-chatgpt-and-codex)
 and [Chat and Work](https://learn.chatgpt.com/docs/whats-new/chat-and-work).
 
+SEO-pro 0.3.0 has not been tested in ChatGPT. The last host test was of 0.2.16.
+
 The existing private plugin was updated to 0.2.16 and read back on 19 October
 2026. That was before OpenAI began merging Work into normal chats on 14 December
 2026. Fresh ChatGPT Work desktop conversations exercised its installed skills,
-helpers, and native images. See the [acceptance record](releases/0.2.16.json)
+helpers, and native images. See the [0.2.16 acceptance record](releases/0.2.16.json)
 for coverage and limitations. Interface labels and availability can vary by
 account, workspace, and client.
 

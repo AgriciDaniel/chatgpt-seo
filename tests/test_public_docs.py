@@ -9,10 +9,13 @@ https://help.openai.com/en/articles/20001256-plugins-in-chatgpt-and-codex
 import hashlib
 import json
 import re
+import sys
 import unittest
 from pathlib import Path
 
 BASE = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(BASE / 'tools'))
+from validate_plugin import package_content_digest
 
 
 def text(name):
@@ -87,6 +90,43 @@ class ReleaseNoteTests(unittest.TestCase):
                 break
         words = 'zero one two three four five six seven eight nine ten eleven twelve'.split()
         self.assertEqual([x.lower() for x in claim.groups()], [words[changed], words[len(commands)]])
+
+
+class ReleaseVersionTests(unittest.TestCase):
+    HOST_TEST_DOCS = ('README.md', 'CHANGELOG.md', 'docs/INSTALL.md', 'docs/SUBMISSION.md',
+                      'docs/VERIFICATION.md', 'tests/behavioral-cases.json')
+
+    def setUp(self):
+        self.package = BASE / 'plugins/ai-marketing-hub-seo'
+        self.manifest = json.loads((self.package / 'plugin.json').read_text())
+        self.version = self.manifest['version']
+
+    def test_published_zip_of_this_version_has_the_current_content(self):
+        name = f"{self.manifest['name']}-{self.version}.inventory.json"
+        inventory = json.loads((BASE / 'downloads' / name).read_text())
+        self.assertEqual(inventory['package_content_sha256'], package_content_digest(self.package))
+
+    def test_docs_name_and_link_the_current_version(self):
+        archive = f"downloads/{self.manifest['name']}-{self.version}.zip"
+        self.assertEqual(re.findall(r'\[Download SEO-pro [^]]*\]\([^)]*\)', text('README.md')),
+                         [f'[Download SEO-pro {self.version}]({archive})'])
+        self.assertIn(f'Version: {self.version}.', text('docs/SUBMISSION.md'))
+        self.assertIn(f'## {self.version} (', text('CHANGELOG.md'))
+        self.assertIn(f'Version {self.version}', text('plugins/ai-marketing-hub-seo/provenance.json'))
+
+    def test_a_version_without_its_own_host_record_is_called_untested(self):
+        record = BASE / f'docs/releases/{self.version}.json'
+        if record.is_file():
+            # A record copied from another version must not pass as a test of this one.
+            receipt = json.loads(record.read_text())
+            self.assertEqual(receipt['version'], self.version)
+            self.assertEqual(receipt['manifest_sha256'],
+                             hashlib.sha256((self.package / 'plugin.json').read_bytes()).hexdigest())
+            self.assertEqual(receipt['package_content_sha256'], package_content_digest(self.package))
+            return
+        for name in self.HOST_TEST_DOCS:
+            with self.subTest(name=name):
+                self.assertIn(f'{self.version} has not been tested in ChatGPT', text(name))
 
 
 if __name__ == '__main__':

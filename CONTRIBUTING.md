@@ -19,6 +19,9 @@ guard working. A pull request that changes the package merges together with its
 release: set a new version in `plugin.json`, run
 `python3 tools/package_plugin.py --output downloads`, and update the version and
 link in `README.md`, `docs/INSTALL.md`, `docs/SUBMISSION.md` and `CHANGELOG.md`.
+Add a line for the version to `provenance.json` before the build. Until the new
+version has its own record in `docs/releases/`, those files and
+`docs/VERIFICATION.md` must say that it has not been tested in ChatGPT.
 Never rebuild the ZIP of a version that is already published.
 
 The ZIP has `plugin.json` at its root. Development tools and repository files

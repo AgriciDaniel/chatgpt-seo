@@ -1,11 +1,12 @@
 # Changelog
 
-Dates are release dates. Older Codex releases are listed on the
-[releases page](https://github.com/AgriciDaniel/chatgpt-seo/releases).
+Dates are release dates, or build dates where marked. Older Codex releases are
+listed on the [releases page](https://github.com/AgriciDaniel/chatgpt-seo/releases).
 
-## Unreleased
+## 0.3.0 (built 2026-12-24)
 
-Local tests only. Not yet tested inside ChatGPT, and not in the public ZIP.
+Local tests only: 0.3.0 has not been tested in ChatGPT. The last host test was
+0.2.16 on 19 October 2026.
 
 ### Added
 
@@ -14,6 +15,7 @@ Local tests only. Not yet tested inside ChatGPT, and not in the public ZIP.
 - WebP and AVIF sizes, `nosnippet` and `max-snippet` findings, and a warning for UK, EU and UN in hreflang.
 - A ready prompt for a weekly page check.
 - A fact ledger with recheck dates, and a weekly job that opens an issue when a fact is due.
+- A security page, and stricter package checks for skill cards, description length and dashes.
 
 ### Changed
 

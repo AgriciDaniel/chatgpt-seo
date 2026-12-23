@@ -1,7 +1,7 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "ai-marketing-hub-seo",
-  "version": "0.2.16",
+  "version": "0.3.0",
   "description": "Source-backed SEO workflows for audits, technical fixes, content, structured data, local search and AI-search readiness. Adapted from the public Claude SEO project.",
   "author": {
     "name": "Daniel Agrici",
