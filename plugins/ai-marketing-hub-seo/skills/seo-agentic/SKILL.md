@@ -33,6 +33,7 @@ before date-sensitive claims. For a quantitative diagnostic, read
 Read only the resources needed for the selected part of this task:
 
 - [tested agent tasks and access](../../references/search-ai-agentic.md).
+- [named AI crawlers, Google's AI controls and firewall access](../../references/ai-crawler-controls.md).
 - [source versus rendered controls](../../references/technical-checks.md).
 
 ## Workflow

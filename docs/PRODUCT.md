@@ -16,7 +16,7 @@ or endorsed by OpenAI. Public directory submission and approval are pending.
 | Business, product, keyword, or backlink evidence | Local, ecommerce, strategy, or architecture recommendations |
 | An image request and any required references | A requested visual through the host's integrated image tool |
 
-The package includes 27 skills, 19 reference documents, reusable templates,
+The package includes 27 skills, 20 reference documents, reusable templates,
 nine offline commands, and an attributed 41-route FLOW catalog.
 [Read the complete capability map](CAPABILITIES.md).
 

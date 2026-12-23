@@ -45,6 +45,20 @@ class CurrentFactTests(unittest.TestCase):
     def test_fan_out_pages_are_warned_against(self):
         self.assertIn('scaled content abuse', text('references/search-ai-agentic.md'))
 
+    def test_named_crawlers_and_controls_are_covered(self):
+        table = text('references/ai-crawler-controls.md')
+        for name in ('OAI-SearchBot', 'GPTBot', 'ChatGPT-User', 'OAI-AdsBot', 'Google-Extended', 'ClaudeBot',
+                     'PerplexityBot', 'Search generative AI control', 'nosnippet', 'Signature-Agent'):
+            with self.subTest(name=name):
+                self.assertIn(name, table)
+        for skill in ('seo-geo', 'seo-agentic', 'seo-technical'):
+            self.assertIn('ai-crawler-controls.md', text('skills/' + skill + '/SKILL.md'))
+
+    def test_documented_reference_count_matches_the_package(self):
+        count = len(list((PACKAGE / 'references').glob('*.md')))
+        self.assertIn(f'{count} reference documents', (BASE / 'docs/PRODUCT.md').read_text())
+        self.assertIn(f'{count} shared references', (BASE / 'docs/CAPABILITIES.md').read_text())
+
 
 if __name__ == '__main__':
     unittest.main()

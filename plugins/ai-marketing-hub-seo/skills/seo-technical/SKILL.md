@@ -32,6 +32,7 @@ before date-sensitive claims. For a quantitative diagnostic, read
 
 Read only the resources needed for the selected part of this task:
 
+- [named AI crawlers, Google's AI controls and firewall access](../../references/ai-crawler-controls.md).
 - [technical and performance evidence](../../references/technical-checks.md).
 - [supplied crawl inputs](../../references/dataset-contracts.md).
 

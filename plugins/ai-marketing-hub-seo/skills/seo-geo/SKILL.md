@@ -33,6 +33,7 @@ before date-sensitive claims. For a quantitative diagnostic, read
 Read only the resources needed for the selected part of this task:
 
 - [AI-search evidence and crawler purposes](../../references/search-ai-agentic.md).
+- [named AI crawlers, Google's AI controls and firewall access](../../references/ai-crawler-controls.md).
 - [original contribution and claim support](../../references/content-review.md).
 - [Search Console's generative AI report](../../references/data-analysis.md#generative-ai-report).
 

@@ -20,6 +20,8 @@ special file or phrase guarantees inclusion. Verify current crawler purposes
 and policies with the engine's official documentation before advising robots
 changes. Training crawlers, search crawlers and user-triggered fetchers can have
 different behavior. A training opt-out is not automatically a search exclusion.
+Use the [crawler and control table](ai-crawler-controls.md) for named bots,
+Google's settings and firewall access for ChatGPT's browser.
 
 ## What Google says to ignore
 
