@@ -26,7 +26,7 @@ Local tests only. Not yet tested inside ChatGPT, and not in the public ZIP.
 ### Fixed
 
 - Outdated facts and links on Google AI features, OpenAI crawlers, Lighthouse discovery files and review rules.
-- Install steps, the submission status and the age of the host test.
+- The submission status and the age of the host test. The install steps now name the reasoning level and say that an uploaded copy does not update itself.
 
 ## 0.2.16 (2026-10-19)
 

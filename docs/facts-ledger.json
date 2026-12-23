@@ -163,7 +163,7 @@
     },
     {
       "id": "plugin-import",
-      "fact": "Personal ZIP import uses Add ZIP file on the web, and copies get no updates.",
+      "fact": "Screen and help page disagree on the personal ZIP upload. ChatGPT web, Pro account, seen 2026-12-23: Plugins, Add, then Upload plugin archive (other entries: Create plugin, Add custom MCP server). The help page says Add ZIP file. The screen wins. The help page also says that an imported ZIP copy gets no ongoing updates; that is still used.",
       "file": "docs/INSTALL.md",
       "source": "https://help.openai.com/en/articles/20001256-plugins-in-chatgpt-and-codex",
       "read_on": "2026-12-23",

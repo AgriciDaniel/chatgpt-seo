@@ -1,5 +1,8 @@
-"""Public install and status notes must match OpenAI's help page, read 2026-12-23.
+"""Public install and status notes must match what users see and what OpenAI documents.
 
+Upload label: seen on the ChatGPT web screen of a Pro account on 2026-12-23. The Add menu
+had three entries: Create plugin, Upload plugin archive, Add custom MCP server. OpenAI's
+help page, read the same day, calls it "Add ZIP file". The screen wins.
 https://help.openai.com/en/articles/20001256-plugins-in-chatgpt-and-codex
 """
 
@@ -17,11 +20,17 @@ def text(name):
 
 
 class InstallDocTests(unittest.TestCase):
-    def test_install_steps_use_the_documented_personal_import(self):
+    def test_install_steps_use_the_label_seen_on_screen(self):
         for name in ('README.md', 'docs/INSTALL.md'):
             with self.subTest(name=name):
-                self.assertIn('Add ZIP file', text(name))
-                self.assertNotIn('Upload plugin archive', text(name))
+                self.assertIn('select **Add**, then **Upload plugin archive**', text(name))
+                self.assertNotIn('select **Add ZIP file**', text(name))
+
+    def test_ledger_records_that_screen_and_help_page_disagree(self):
+        facts = json.loads((BASE / 'docs/facts-ledger.json').read_text())['facts']
+        fact = next(x['fact'] for x in facts if x['id'] == 'plugin-import')
+        for part in ('Upload plugin archive', 'Add ZIP file', 'Pro account', '2026-12-23', 'screen wins'):
+            self.assertIn(part, fact)
 
     def test_install_steps_name_the_reasoning_level_and_missing_updates(self):
         for name in ('README.md', 'docs/INSTALL.md'):

@@ -4,8 +4,9 @@ The installable file is linked in the [README](../README.md). It is a portable
 plugin ZIP with `plugin.json` at the archive root. GitHub's source-code ZIP
 contains the whole repository and is not the installable file.
 
-For a personal copy, open ChatGPT on the web, open Plugins, select **Add ZIP
-file**, and choose the plugin ZIP. If ChatGPT asks you to install it, confirm.
+For a personal copy, open ChatGPT on the web, open Plugins, select **Add**,
+then **Upload plugin archive**, and choose the plugin ZIP. If ChatGPT asks you
+to add or install it, confirm.
 Start a new chat, mention `@SEO-pro`, and give a public URL or a supplied
 draft/export with a concrete question. New conversations avoid relying on an
 older conversation's selection.
@@ -17,14 +18,18 @@ Admin console, selects the workspace, opens Plugins, selects **Add**, then
 Choose **Medium** or higher as the reasoning level for audits and file exports.
 At that level ChatGPT can create files and use its built-in browser.
 
-An imported ZIP is a copy. It does not receive updates by itself. Download the
+An uploaded ZIP is a copy. It does not receive updates by itself. Download the
 new ZIP for a new version. If the plugin's details offer **Upload new version**,
-use it. Otherwise import the new ZIP.
+use it. Otherwise upload the new ZIP the same way.
 
-These steps follow OpenAI's pages, read on 23 December 2026:
+The **Upload plugin archive** label was seen on the ChatGPT web screen of a Pro
+account on 23 December 2026. OpenAI's help page, read the same day, calls this
+step "Add ZIP file". If your screen differs, look for the entry that takes a ZIP.
+The screens after the upload, and the managed workspace steps, were not seen.
+
+The other steps follow OpenAI's pages, read on 23 December 2026:
 [Plugins in ChatGPT and Codex](https://help.openai.com/en/articles/20001256-plugins-in-chatgpt-and-codex)
 and [Chat and Work](https://learn.chatgpt.com/docs/whats-new/chat-and-work).
-The labels were not confirmed on a live screen on that date.
 
 The existing private plugin was updated to 0.2.16 and read back on 19 October
 2026. That was before OpenAI began merging Work into normal chats on 14 December
