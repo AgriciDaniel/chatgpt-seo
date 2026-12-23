@@ -1,0 +1,39 @@
+"""Keep retired sources and facts out of the package. Text checks only, no network."""
+
+import re
+import unittest
+from pathlib import Path
+
+BASE = Path(__file__).resolve().parents[1]
+PACKAGE = BASE / 'plugins/ai-marketing-hub-seo'
+
+
+def text(relative):
+    return re.sub(r'\s+', ' ', (PACKAGE / relative).read_text())
+
+
+class CurrentFactTests(unittest.TestCase):
+    def test_moved_or_removed_sources_are_not_linked(self):
+        moved = ['developers.google.com/search/docs/appearance/ai-features', 'platform.openai.com/docs/bots']
+        for path in PACKAGE.rglob('*.md'):
+            for url in moved:
+                with self.subTest(path=path.name, url=url):
+                    self.assertNotIn(url, path.read_text())
+
+    def test_ai_features_need_the_search_console_inclusion_setting(self):
+        self.assertIn('included in Search generative AI features', text('references/current-search-facts.md'))
+
+    def test_separate_generative_ai_report_is_known(self):
+        facts = text('references/current-search-facts.md')
+        self.assertIn('support.google.com/webmasters/answer/16984139', facts)
+        self.assertNotIn('Search Console includes these features in overall Web search reporting. Do not claim', facts)
+
+    def test_agent_discovery_uses_the_current_manifest_name(self):
+        self.assertIn('ard.json', text('references/search-ai-agentic.md'))
+
+    def test_review_guidance_covers_undisclosed_incentives(self):
+        self.assertIn('undisclosed incentivized', text('references/schema-decisions.md'))
+
+
+if __name__ == '__main__':
+    unittest.main()
