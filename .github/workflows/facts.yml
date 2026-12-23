@@ -6,6 +6,9 @@ on:
 permissions:
   contents: read
   issues: write
+concurrency:
+  group: fact-recheck
+  cancel-in-progress: false
 jobs:
   recheck:
     if: github.repository == 'AgriciDaniel/chatgpt-seo'
@@ -23,10 +26,11 @@ jobs:
         run: |
           python3 tools/check_facts.py > due.md
           if [ ! -s due.md ]; then echo "No fact is due."; exit 0; fi
-          number=$(gh issue list --state open --author app/github-actions --limit 200 --json number,title \
-            --jq 'map(select(.title == env.TITLE)) | .[0].number // empty')
-          if [ -n "$number" ]; then
-            gh issue edit "$number" --body-file due.md
-          else
+          # No author filter: any open issue with this title must stop a second one.
+          gh issue list --state open --limit 1000 --json number,title,author > open.json
+          number=$(python3 tools/check_facts.py --open-issues open.json --title "$TITLE")
+          if [ "$number" = none ]; then
             gh issue create --title "$TITLE" --body-file due.md
+          else
+            gh issue edit "$number" --body-file due.md
           fi

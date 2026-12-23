@@ -39,10 +39,35 @@ def report(items):
     return '\n'.join(lines)
 
 
+def issue_to_update(issues, title, limit=1000):
+    """Return the bot's open issue number, or None when a new issue is safe to open.
+
+    Raise whenever that is unclear, so that a wrong lookup can never add a second issue.
+    """
+    if len(issues) >= limit:
+        raise ValueError('The list of open issues may be incomplete; no issue was opened')
+    same = [x for x in issues if x['title'].strip().casefold() == title.strip().casefold()]
+    if not same:
+        return None
+    ours = [x['number'] for x in same
+            if x['author'].get('is_bot') and x['author']['login'] in ('app/github-actions', 'github-actions[bot]')]
+    if not ours:
+        raise ValueError(f"Issue {same[0]['number']} by another account uses this title; no issue was opened")
+    return min(ours)
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--today', type=date.fromisoformat, default=date.today(), help='ISO date, for testing')
-    items = due(load(), parser.parse_args().today)
+    parser.add_argument('--open-issues', type=Path, help='JSON from gh issue list; print the issue to update, or none')
+    parser.add_argument('--title', help='Issue title to look for, with --open-issues')
+    args = parser.parse_args()
+    if args.open_issues:
+        if not args.title:
+            parser.error('--open-issues needs --title')
+        print(issue_to_update(json.loads(args.open_issues.read_text()), args.title) or 'none')
+        return
+    items = due(load(), args.today)
     if items:
         print(report(items))
 
