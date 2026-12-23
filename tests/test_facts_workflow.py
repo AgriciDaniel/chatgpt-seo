@@ -135,6 +135,19 @@ class FactsWorkflowTests(unittest.TestCase):
         self.assertEqual(self.open_issues()[0]['body'], 'old text')
         self.assertEqual(len(self.open_issues()), 1)
 
+    def test_a_title_in_other_letter_case_still_stops_a_second_issue(self):
+        for author, succeeds in [(BOT, True), ({'is_bot': False, 'login': 'someone'}, False)]:
+            with self.subTest(author=author['login']):
+                self.save(issues=[self.issue(1, author=author, title='recheck OUTSIDE facts ')])
+                self.assertEqual(self.run_step() == 0, succeeds)
+                self.assertEqual(len(self.open_issues()), 1)
+
+    def test_two_own_issues_never_become_three(self):
+        # Which of the two gets the new text does not matter, so the test leaves that open.
+        self.save(issues=[self.issue(1), self.issue(2)])
+        self.assertEqual(self.run_step(), 0)
+        self.assertEqual(sorted(x['body'] == 'old text' for x in self.open_issues()), [False, True])
+
     def test_an_incomplete_list_blocks_creation(self):
         self.save(issues=[self.issue(n, title='Other') for n in range(1, 1002)])
         self.assertNotEqual(self.run_step(), 0)
