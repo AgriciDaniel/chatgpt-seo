@@ -21,6 +21,21 @@ and policies with the engine's official documentation before advising robots
 changes. Training crawlers, search crawlers and user-triggered fetchers can have
 different behavior. A training opt-out is not automatically a search exclusion.
 
+## What Google says to ignore
+
+For Google Search, including its AI features, these need no work: llms.txt and
+other special files or markup, cutting content into small chunks, rewriting text
+only for AI systems, seeking inauthentic mentions, and extra structured data
+made for AI. Structured data still helps with normal rich results.
+
+Query fan-out means the model runs several related searches for one question.
+Do not plan a page for every variation. Pages made mainly to catch other or
+fan-out queries, in order to manipulate rankings or AI responses, break
+Google's scaled content abuse policy. Merge such ideas into one useful page.
+
+Source, read 2026-12-23:
+[AI optimization guide](https://developers.google.com/search/docs/fundamentals/ai-optimization-guide).
+
 ## Agent task checks
 
 | Area | Evidence to inspect | Bounded conclusion |

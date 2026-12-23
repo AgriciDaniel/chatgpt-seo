@@ -34,6 +34,17 @@ class CurrentFactTests(unittest.TestCase):
     def test_review_guidance_covers_undisclosed_incentives(self):
         self.assertIn('undisclosed incentivized', text('references/schema-decisions.md'))
 
+    def test_ai_and_google_skills_route_to_the_generative_ai_report(self):
+        for skill in ('seo-geo', 'seo-google'):
+            with self.subTest(skill=skill):
+                self.assertIn('data-analysis.md#generative-ai-report', text('skills/' + skill + '/SKILL.md'))
+        section = text('references/data-analysis.md').split('## Generative AI report')[1].split('## Analytics')[0]
+        for fact in ('no position', 'more than 100 impressions', 'scope: "generativeAi"'):
+            self.assertIn(fact, section)
+
+    def test_fan_out_pages_are_warned_against(self):
+        self.assertIn('scaled content abuse', text('references/search-ai-agentic.md'))
+
 
 if __name__ == '__main__':
     unittest.main()
