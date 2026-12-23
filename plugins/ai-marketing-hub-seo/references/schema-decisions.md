@@ -32,6 +32,11 @@ Its output must not be promoted to complete vocabulary, eligibility, visibility
 or genuine-review validation. The fact-check input is
 [documented here](dataset-contracts.md#structured-data-facts).
 
+Google's review snippet guidelines forbid fake or undisclosed incentivized
+reviews, both on the page and in markup. A review written for money, a discount
+or a free product needs a clear, prominent disclosure. Rule added July 24, 2026;
+source read 2026-12-23: [review snippet](https://developers.google.com/search/docs/appearance/structured-data/review-snippet).
+
 Never add invented stars, review counts, prices, availability, certifications,
 authors or business information. Omit unsupported fields and identify the facts
 needed to continue. Do not copy a competitor's factual markup. A visible draft

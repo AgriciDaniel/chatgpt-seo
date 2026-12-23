@@ -1,4 +1,4 @@
 interface:
   display_name: "International SEO"
-  short_description: "International SEO with evidence and next actions"
-  default_prompt: "Use $seo-hreflang to help with my international seo task."
+  short_description: "Check language and region pages"
+  default_prompt: "Check the hreflang tags for my English, German and French pages."

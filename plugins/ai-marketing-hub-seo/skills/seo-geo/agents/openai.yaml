@@ -1,4 +1,4 @@
 interface:
   display_name: "AI search visibility"
-  short_description: "AI search visibility with evidence and next actions"
-  default_prompt: "Use $seo-geo to help with my ai search visibility task."
+  short_description: "Check visibility in AI answers"
+  default_prompt: "How ready is my site for AI Overviews and ChatGPT search, and what should I change first?"

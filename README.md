@@ -48,17 +48,17 @@ SEO-pro by Daniel Agrici brings focused SEO workflows to the conversation: inspe
   <a href="docs/INSTALL.md"><img src="assets/readme/action-spellbook.svg" width="190" alt="Open spellbook: read the installation and availability guide" /></a>
 </p>
 
-**Status:** manual ZIP installation. Public directory submission and approval are pending. This is an independent plugin, not made or endorsed by OpenAI.
+**Status:** manual ZIP installation. SEO-pro 0.3.0 has not been tested in ChatGPT; it has local tests only. Not in OpenAI's public directory; OpenAI currently limits public skills-only submissions to selected publishers. This is an independent plugin, not made or endorsed by OpenAI.
 
 ## Quick start
 
-1. [Download SEO-pro 0.2.16](downloads/ai-marketing-hub-seo-0.2.16.zip), then choose **View raw** on GitHub's file page. Use this plugin ZIP, not GitHub's source-code ZIP.
-2. In ChatGPT, open **Plugins**, choose **Add**, then **Upload plugin archive**. Upload the ZIP and choose **Add plugin**.
-3. Open the plugin's settings and choose **Install plugin**.
-4. Choose **Try in chat**, or start a new chat with **SEO-pro** selected.
+1. [Download SEO-pro 0.3.0](downloads/ai-marketing-hub-seo-0.3.0.zip), then choose **View raw** on GitHub's file page. Use this plugin ZIP, not GitHub's source-code ZIP.
+2. Open ChatGPT on the web, open **Plugins**, select **Add**, then **Upload plugin archive**, and choose the ZIP.
+3. If ChatGPT asks you to add or install the plugin, confirm it.
+4. Start a new chat and mention **@SEO-pro**. For audits and file exports, choose **Medium** or higher as the reasoning level, because file work and the built-in browser need it.
 5. Paste a public page URL or attach a draft/export, then ask one of the questions below.
 
-The upload option and available tools depend on your ChatGPT account and workspace. If the option is unavailable, see [installation help](docs/INSTALL.md). Downloading this repository does not install the plugin. No separate SEO account, API key, or Google connection is required.
+Your copy does not receive updates by itself. For a new version, download the new ZIP and upload it again. The upload option and available tools depend on your ChatGPT account and workspace. If the option is unavailable, see [installation help](docs/INSTALL.md). Downloading this repository does not install the plugin. No separate SEO account, API key, or Google connection is required.
 
 ## Choose your quest
 
@@ -246,7 +246,7 @@ It can prepare requested code, drafts, and implementation briefs. Publishing, ac
 <details>
 <summary><strong>What has been tested?</strong></summary>
 
-The repository includes file-based regression tests and deterministic package validation. Earlier private-host tests have separate versioned evidence. Neither establishes public directory approval or identical behavior on every ChatGPT surface. See [verification and release status](docs/VERIFICATION.md).
+The repository includes file-based regression tests and deterministic package validation. SEO-pro 0.3.0 has not been tested in ChatGPT. The last version tested there is 0.2.16, on 19 October 2026, and that test has its own record. Neither the local tests nor that host test establishes public directory approval or identical behavior on every ChatGPT surface. See [verification and release status](docs/VERIFICATION.md).
 
 </details>
 

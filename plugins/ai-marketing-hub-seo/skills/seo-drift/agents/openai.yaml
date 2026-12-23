@@ -1,4 +1,4 @@
 interface:
   display_name: "SEO change comparison"
-  short_description: "SEO change comparison with evidence and next actions"
-  default_prompt: "Use $seo-drift to help with my seo change comparison task."
+  short_description: "Compare a page before and after"
+  default_prompt: "Compare these two versions of my page and tell me which SEO changes need a check."

@@ -1,4 +1,4 @@
 interface:
   display_name: "Implementation handoff"
-  short_description: "Implementation handoff with evidence and next actions"
-  default_prompt: "Use $seo-handoff to help with my implementation handoff task."
+  short_description: "Turn findings into a dev brief"
+  default_prompt: "Turn these SEO findings into a brief my developer can work from."

@@ -1,4 +1,4 @@
 interface:
   display_name: "Comparison pages"
-  short_description: "Comparison pages with evidence and next actions"
-  default_prompt: "Use $seo-competitor-pages to help with my comparison pages task."
+  short_description: "Draft a fair comparison page"
+  default_prompt: "Draft a fair comparison page for my product and one competitor, and list the facts to verify."

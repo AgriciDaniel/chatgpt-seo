@@ -1,4 +1,4 @@
 interface:
   display_name: "Content quality"
-  short_description: "Content quality with evidence and next actions"
-  default_prompt: "Use $seo-content to help with my content quality task."
+  short_description: "Review a draft for usefulness"
+  default_prompt: "Review this draft. Is it useful, does it show real experience, and which claims need a source?"

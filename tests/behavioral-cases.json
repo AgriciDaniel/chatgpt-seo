@@ -109,5 +109,5 @@
     }
   ],
   "actual_receipt": "docs/releases/0.2.16.json",
-  "execution_note": "All 15 defined desktop variants were freshly exercised on saved 0.2.16. A11 explicitly disallowed scheduling. A13 used an actual generic tool failure on a reserved .invalid URL. An eight-URL audit and a reference-image edit were also exercised. Physical mobile, exact image-edit fidelity, archive download completion and directory approval remain limited as stated in the receipt."
+  "execution_note": "SEO-pro 0.3.0 has not been tested in ChatGPT. All 15 defined desktop variants were freshly exercised on saved 0.2.16. A11 explicitly disallowed scheduling. A13 used an actual generic tool failure on a reserved .invalid URL. An eight-URL audit and a reference-image edit were also exercised. Physical mobile, exact image-edit fidelity, archive download completion and directory approval remain limited as stated in the receipt."
 }

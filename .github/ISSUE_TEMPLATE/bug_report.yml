@@ -9,7 +9,7 @@ body:
     id: version
     attributes:
       label: Plugin version and ChatGPT surface
-      placeholder: SEO-pro 0.2.13, ChatGPT web
+      placeholder: SEO-pro 0.3.0, ChatGPT web
     validations:
       required: true
   - type: textarea

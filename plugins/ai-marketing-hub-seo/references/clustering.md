@@ -5,8 +5,8 @@ Make intent and page type explicit before calculating overlap.
 
 ## With measured SERPs
 
-For each keyword retain the query, locale/language, date, device where known,
-top-N limit and the actual organic URLs. Normalize URLs conservatively and
+For each keyword retain the query, engine, locale/language, date, device where
+known, top-N limit and the actual organic URLs. Normalize URLs conservatively and
 keep original values. Ads and a video/forum-heavy result pattern can provide
 intent context but should not be silently mixed into an organic-URL overlap
 denominator.
@@ -26,7 +26,12 @@ With fewer or differently sampled results, mark the comparison limited.
 Check proposed groups against a representative keyword or medoid. Pure
 transitive merging can create a bridge: A overlaps B and B overlaps C while
 A and C address different tasks. Split on meaningful intent or page-type
-differences even if a numerical threshold passes.
+differences even if a numerical threshold passes. Rerun the grouping without
+domains that appear in most results, and check whether one domain ranks with
+different pages, before trusting a close call.
+
+Record the intent as informational, commercial, transactional or navigational,
+and allow mixed intent. Keep the main result types and the shared URLs.
 
 ## Without measured SERPs
 
@@ -41,15 +46,19 @@ Prefer a suitable existing URL when it already covers the task. Identify:
 
 - Primary target and supporting variants for one useful page.
 - Distinct intent that deserves another page.
-- Existing overlap that warrants a content review before any merger.
+- Existing overlap that warrants a content review before any merger. Several
+  URLs on one topic are not automatically cannibalization.
 - Missing hub, navigation or contextual link that helps both readers and discovery.
+  Links serve reader steps, without anchor or count quotas.
 
 Do not merge pages based only on keyword similarity. Assess content,
 performance evidence, backlinks and redirects when recommending consolidation.
 
 Build a table with cluster ID, intent, page type, representative keyword,
 evidence mode, actual metrics, current/proposed URL, hub, internal-link targets,
-confidence and next validation. An interactive map is useful when it changes
+confidence and next validation. Use [strategy archetypes](strategy-archetypes.md)
+for business-model choices. After launch compare equal cohorts; publishing does
+not establish indexing or ranking. An interactive map is useful when it changes
 the user's understanding; a clear table is sufficient for small inventories.
 
 Attribute the planning method to the public Claude SEO clustering workflow,

@@ -1,4 +1,4 @@
 interface:
   display_name: "FLOW framework"
-  short_description: "FLOW framework with evidence and next actions"
-  default_prompt: "Use $seo-flow to help with my flow framework task."
+  short_description: "Plan SEO with the FLOW stages"
+  default_prompt: "Use FLOW to plan the next month of SEO work for my site."

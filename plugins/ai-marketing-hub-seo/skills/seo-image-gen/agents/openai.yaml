@@ -1,4 +1,4 @@
 interface:
   display_name: "SEO image generation"
   short_description: "Create SEO visuals with ChatGPT images"
-  default_prompt: "Use $seo-image-gen to create a blog hero for my topic."
+  default_prompt: "Create a blog hero image for my article on this topic."

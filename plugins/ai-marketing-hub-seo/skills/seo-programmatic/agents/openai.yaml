@@ -1,4 +1,4 @@
 interface:
   display_name: "Programmatic SEO"
-  short_description: "Programmatic SEO with evidence and next actions"
-  default_prompt: "Use $seo-programmatic to help with my programmatic seo task."
+  short_description: "Plan pages built from data"
+  default_prompt: "I want one page per city from my data. Which pages would be useful enough to publish?"
