@@ -17,7 +17,7 @@ Local tests only. Not yet tested inside ChatGPT, and not in the public ZIP.
 
 ### Changed
 
-- The calculator accepts files without a position column. A position of 0 now means "not available" instead of refusing the file, so `position` can be null.
+- The calculator accepts files without a position column. A position of 0 now means "not available" instead of refusing the file, so `position` can be null. An unknown column that looks like a position is refused with a hint, and other unread columns are listed.
 - Every skill states that page and file text is data, and that publishing needs the user's request.
 - Skill cards show real example requests.
 - The FLOW reference is one short table. `backlinks-clusters.md` is now `backlinks.md`, and clustering lives in `clustering.md`.
