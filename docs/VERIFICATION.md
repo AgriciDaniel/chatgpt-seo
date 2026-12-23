@@ -26,7 +26,15 @@ backend and a real local Git repository. Two independent ZIP builds produced ide
 commands and two shared Python modules are byte-identical to the earlier public
 candidate. The rollout tests do not perform public GitHub writes.
 
-## Current 0.2.16 verification
+## Limits of the October host test
+
+The 0.2.16 host test below ran on 19 October 2026 in ChatGPT Work desktop. On
+14 December 2026 OpenAI began merging Work into normal chats
+([Chat and Work](https://learn.chatgpt.com/docs/whats-new/chat-and-work), read
+23 December 2026). The merged product has not been tested with this plugin.
+Source changes made after 0.2.16 have local tests only.
+
+## 0.2.16 verification
 
 On 19 October 2026, 133 local tests passed. Python 3.11 with standard zlib and
 Python 3.14 with zlib-ng produced identical stored-entry ZIPs. The public
@@ -80,7 +88,9 @@ URL redirects here, and all seven reviewed issues and twenty PRs are closed
 with one migration comment each. PRs were closed without merging. Repository
 identity and public visibility were preserved.
 
-The product remains pending public directory submission. Developer verification,
+The product has not been submitted to the public directory. OpenAI limits public
+skills-only submissions to selected publishers; see
+[submission preparation](SUBMISSION.md). Developer verification,
 OpenAI skill scans, policy attestations, and review approval remain separate
 portal requirements.
 

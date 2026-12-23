@@ -27,6 +27,7 @@ and [Chat and Work](https://learn.chatgpt.com/docs/whats-new/chat-and-work).
 The labels were not confirmed on a live screen on that date.
 
 The existing private plugin was updated to 0.2.16 and read back on 19 October
+2026. That was before OpenAI began merging Work into normal chats on 14 December
 2026. Fresh ChatGPT Work desktop conversations exercised its installed skills,
 helpers, and native images. See the [acceptance record](releases/0.2.16.json)
 for coverage and limitations. Interface labels and availability can vary by

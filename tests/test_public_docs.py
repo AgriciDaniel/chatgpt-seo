@@ -28,5 +28,16 @@ class InstallDocTests(unittest.TestCase):
                 self.assertIn('does not receive updates', text(name))
 
 
+class StatusDocTests(unittest.TestCase):
+    def test_directory_limit_is_stated_where_status_is_stated(self):
+        for name in ('README.md', 'docs/PRODUCT.md', 'docs/SUBMISSION.md', 'docs/VERIFICATION.md'):
+            with self.subTest(name=name):
+                self.assertIn('selected publishers', text(name))
+                self.assertNotIn('submission and approval are pending', text(name))
+
+    def test_october_host_test_is_not_presented_as_current(self):
+        self.assertIn('merged product has not been tested', text('docs/VERIFICATION.md'))
+
+
 if __name__ == '__main__':
     unittest.main()

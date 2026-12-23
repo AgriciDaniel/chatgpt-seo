@@ -3,7 +3,8 @@
 Turn a page, draft, or SEO export into a sourced fix plan inside ChatGPT.
 
 SEO-pro is an independent skills-only plugin by Daniel Agrici. It is not made
-or endorsed by OpenAI. Public directory submission and approval are pending.
+or endorsed by OpenAI. It is not in OpenAI's public directory. OpenAI currently
+limits public skills-only submissions to selected publishers.
 
 ## What you can do
 

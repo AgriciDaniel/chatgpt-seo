@@ -41,20 +41,34 @@ Use these public URLs for submission, rather than the private preview URL.
   private bindings out of author-supplied ZIPs.
 
 These sources were checked on 19 October 2026. A polished README and passing
-local checks do not establish eligibility or approval. Skills-only listings
-may have additional eligibility requirements.
+local checks do not establish eligibility or approval.
+
+## Eligibility limit found on 23 December 2026
+
+OpenAI's help page now says: "Public submission of plugins that contain only
+skills is limited to selected publishers." It adds that verification does not
+make every creator eligible. SEO-pro contains only skills, and it is not known
+whether this publisher is selected. Ask OpenAI before spending time on the
+remaining steps. Source, read 23 December 2026:
+[Plugins in ChatGPT and Codex](https://help.openai.com/en/articles/20001256-plugins-in-chatgpt-and-codex).
+
+The submission guide also says that adding an MCP server to an existing
+skills-only plugin is not currently supported. Decide between skills only and a
+server before the first submission. Source, read 23 December 2026:
+[Submission guide](https://developers.openai.com/plugins/deploy/submission).
 
 ## Remaining release steps
 
 The repository rollout is complete. Product and policy URLs serve the reviewed
 content without authentication, and the public ZIP matches the local archive.
 
-1. Resolve developer identity verification through OpenAI. A support
+1. Ask OpenAI whether this publisher may submit a skills-only plugin.
+2. Resolve developer identity verification through OpenAI. A support
    specialist escalation is not identity approval.
-2. Verify that the portal imports the publisher-selected all-available-country
+3. Verify that the portal imports the publisher-selected all-available-country
    targeting from `publication.countries: []`. The package has no payment or
    checkout operation. Complete required declarations only with the publisher.
-3. Test the exact saved package in the intended host. Complete OpenAI skill
+4. Test the exact saved package in the intended host. Complete OpenAI skill
    scans and authorized publisher attestations, then submit for review.
 
 The saved private 0.2.16 plugin now has a version-bound

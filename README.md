@@ -48,7 +48,7 @@ SEO-pro by Daniel Agrici brings focused SEO workflows to the conversation: inspe
   <a href="docs/INSTALL.md"><img src="assets/readme/action-spellbook.svg" width="190" alt="Open spellbook: read the installation and availability guide" /></a>
 </p>
 
-**Status:** manual ZIP installation. Public directory submission and approval are pending. This is an independent plugin, not made or endorsed by OpenAI.
+**Status:** manual ZIP installation. Not in OpenAI's public directory; OpenAI currently limits public skills-only submissions to selected publishers. This is an independent plugin, not made or endorsed by OpenAI.
 
 ## Quick start
 
