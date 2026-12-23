@@ -3,6 +3,8 @@
 https://help.openai.com/en/articles/20001256-plugins-in-chatgpt-and-codex
 """
 
+import hashlib
+import json
 import re
 import unittest
 from pathlib import Path
@@ -37,6 +39,25 @@ class StatusDocTests(unittest.TestCase):
 
     def test_october_host_test_is_not_presented_as_current(self):
         self.assertIn('merged product has not been tested', text('docs/VERIFICATION.md'))
+
+
+class ReleaseNoteTests(unittest.TestCase):
+    def test_release_note_agrees_with_the_package(self):
+        package = BASE / 'plugins/ai-marketing-hub-seo'
+        manifest = json.loads((package / 'plugin.json').read_text())
+        note = manifest['extensions']['com.openai']['publication']['release_notes']
+        self.assertIn(f"{len(list((package / 'skills').glob('*/SKILL.md')))} skills", note)
+        self.assertIn(f"{len(list((package / 'references').glob('*.md')))} references", note)
+        # Compare with the published ZIP of the same version. A new version has none until it is built.
+        path = BASE / f"downloads/{manifest['name']}-{manifest['version']}.inventory.json"
+        if not path.is_file():
+            return
+        published = {x['path']: x['sha256'] for x in json.loads(path.read_text())['files']
+                     if x['path'].startswith('scripts/')}
+        current = {f'scripts/{p.name}': hashlib.sha256(p.read_bytes()).hexdigest()
+                   for p in (package / 'scripts').glob('*.py')}
+        if published != current:
+            self.assertNotIn('unchanged', note.lower())
 
 
 if __name__ == '__main__':
