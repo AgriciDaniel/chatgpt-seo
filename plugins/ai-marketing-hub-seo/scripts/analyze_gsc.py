@@ -14,6 +14,7 @@ ALIASES = {'top pages': 'page', 'pages': 'page', 'url': 'page', 'top queries': '
            'queries': 'query', 'dates': 'date', 'average position': 'position',
            'search appearance': 'search_appearance', 'countries': 'country', 'devices': 'device'}
 DIMENSIONS = ('page', 'query', 'date', 'device', 'country', 'search_appearance')
+KNOWN = {*DIMENSIONS, 'clicks', 'impressions', 'position', 'ctr', 'average ctr'}
 MAX_COUNT = 2**53 - 1
 MAX_FIELD_CHARACTERS = 128 * 1024
 
@@ -77,6 +78,12 @@ def analyze_gsc_csv(text, metadata=None):
         raise ValueError('CSV requires one clicks column and one impressions column. Export a period '
                          'comparison as one file per period')
     has_position = 'position' in headers
+    ignored = [raw.strip() for raw, header in zip(reader.fieldnames, headers) if header not in KNOWN]
+    if not has_position:
+        for header in ignored:
+            if re.search(r'\bposi(?!tive)', header, re.I):
+                raise ValueError(f'Column "{header}" looks like a position column with an unknown name. '
+                                 'Check it, then rename it to Position')
     dimensions = [key for key in DIMENSIONS if key in headers]
     if not dimensions:
         raise ValueError('CSV requires at least one supported dimension column')
@@ -126,7 +133,8 @@ def analyze_gsc_csv(text, metadata=None):
               'impression_weighted_position': round(float(position_numerator / positioned_impressions), 4) if positioned_impressions else None}
     return {'format_version': 1, 'evidence_level': 'supplied_gsc_csv', 'row_count': len(rows),
             'dimensions': dimensions, 'totals': totals, 'rows': rows,
-            'position_coverage': {'column_present': has_position, 'impressions_with_position': positioned_impressions,
+            'ignored_columns': ignored,
+            'position_coverage': {'column_present': has_position or (None if ignored else False), 'impressions_with_position': positioned_impressions,
                                   'rows_with_impressions_but_no_position': rows_without_position},
             'observed_date_range': [min(dates).isoformat(), max(dates).isoformat()] if dates else None,
             'supplied_scope': metadata, 'scope_verification': 'supplied_not_independently_checked' if metadata else 'unknown',
@@ -135,6 +143,7 @@ def analyze_gsc_csv(text, metadata=None):
                             'Property, filters, report completeness and timezone require source context',
                             'CTR is computed from counts, not averaged from row percentages',
                             'Search Console exports write 0 where the report shows "~" or "-", so a position of 0 is reported as unavailable and a 0 click count may also mean not available',
+                            'Ignored columns were not read. column_present is null when one of them could be a position column in another language',
                             'Weighted position covers only the impressions counted in position_coverage',
                             'The columns do not identify the report; record whether it is the overall, Discover or generative AI report',
                             'Each CSV field is limited to 128 KiB of characters; each count is at most 2**53-1',

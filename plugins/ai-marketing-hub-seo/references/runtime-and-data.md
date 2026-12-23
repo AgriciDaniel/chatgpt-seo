@@ -51,7 +51,10 @@ evidence before reporting non-200, noindex, canonical or coverage defects.
 The GSC CSV helper calculates counts, aggregate CTR and impression-weighted
 position for supplied rows. Position is optional: the generative AI report has
 none, and exports write 0 for an unavailable value. The helper returns null for
-those rows and reports how many impressions had a position. It identifies the
+those rows and reports how many impressions had a position. It lists columns it
+did not read, and refuses an unknown column that looks like a position. If
+`column_present` is null, check the ignored columns with the user before saying
+the file has no position. It identifies the
 dimension grain and refuses ambiguous duplicate keys, invalid values and
 period-comparison files; export one file per period. It does not establish property
 totals, hidden queries, reporting completeness or traffic causation.
