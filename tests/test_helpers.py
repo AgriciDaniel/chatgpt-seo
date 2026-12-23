@@ -282,7 +282,6 @@ class GSCTests(unittest.TestCase):
                      'page,clicks,impressions,position\na,1,10,1e999999\n',
                      'page,clicks,impressions,position\na,-1,10,3\n',
                      'page,clicks,impressions,position\na,1,0,3\n',
-                     'page,clicks,impressions,position\na,1,10,0\n',
                      'page,clicks,impressions,position\na,1,10\n']:
             with self.subTest(text=text), self.assertRaises(ValueError):
                 analyze_gsc_csv(text)
@@ -298,6 +297,32 @@ class GSCTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             analyze_gsc_csv('page,clicks,impressions,position\na,1,"1,5",3\n')
 
+    # The next tests use synthetic files built from Google's written description,
+    # not from a real account export. Real headers may differ, also by language.
+    # Metrics, dimensions and "~ or - ... will be zeros in the downloaded data":
+    # https://support.google.com/webmasters/answer/16984139 (read 2026-12-23).
+    def test_described_generative_ai_report_without_position_is_accepted(self):
+        for header, dimension in [('Pages', 'page'), ('Countries', 'country'), ('Devices', 'device')]:
+            with self.subTest(header=header):
+                r = analyze_gsc_csv(header + ',Clicks,Impressions,CTR\na,3,60,5%\nb,0,40,0%\n')
+                self.assertEqual(r['dimensions'], [dimension])
+                self.assertEqual(r['totals'], {'clicks': 3, 'impressions': 100, 'ctr_percent': 3.0,
+                                              'impression_weighted_position': None})
+                self.assertEqual([row['position'] for row in r['rows']], [None, None])
+                self.assertEqual(r['position_coverage'], {'column_present': False, 'impressions_with_position': 0,
+                                                          'rows_with_impressions_but_no_position': 2})
+
+    def test_exported_zero_position_is_unavailable_and_does_not_lower_the_average(self):
+        r = analyze_gsc_csv('page,clicks,impressions,position\na,1,10,0\nb,1,30,8\nc,0,0,0\n')
+        self.assertEqual([row['position'] for row in r['rows']], [None, 8.0, None])
+        self.assertEqual(r['totals']['impressions'], 40)
+        self.assertEqual(r['totals']['impression_weighted_position'], 8.0)
+        self.assertEqual(r['position_coverage'], {'column_present': True, 'impressions_with_position': 30,
+                                                  'rows_with_impressions_but_no_position': 1})
+
+    def test_period_comparison_is_refused_with_a_next_step(self):
+        with self.assertRaisesRegex(ValueError, 'one file per period'):
+            analyze_gsc_csv('page,clicks period one,clicks period two\na,1,2\n')
 
 
 class GSCMetadataTests(unittest.TestCase):

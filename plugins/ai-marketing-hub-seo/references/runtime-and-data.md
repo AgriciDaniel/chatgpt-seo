@@ -49,8 +49,11 @@ test destinations. Compare sitemap entries with separately obtained crawl
 evidence before reporting non-200, noindex, canonical or coverage defects.
 
 The GSC CSV helper calculates counts, aggregate CTR and impression-weighted
-position for supplied rows. It identifies the dimension grain and refuses
-ambiguous duplicate keys or invalid values. It does not establish property
+position for supplied rows. Position is optional: the generative AI report has
+none, and exports write 0 for an unavailable value. The helper returns null for
+those rows and reports how many impressions had a position. It identifies the
+dimension grain and refuses ambiguous duplicate keys, invalid values and
+period-comparison files; export one file per period. It does not establish property
 totals, hidden queries, reporting completeness or traffic causation.
 
 ## Provider and export boundaries
