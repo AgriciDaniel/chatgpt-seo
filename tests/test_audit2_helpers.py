@@ -50,12 +50,16 @@ class ModernImageHeaderTests(unittest.TestCase):
     def test_avif_reports_the_primary_item_and_not_a_tile_or_thumbnail(self):
         def ispe(width, height):
             return box(b'ispe', b'\0' * 4 + struct.pack('>II', width, height))
+        # Item 1 links the 100 x 100 property, item 7 the 1200 x 630 one. The primary item is listed
+        # first in one case and last in the other, so taking any fixed item fails one of them.
         ipma = b'\0' * 4 + struct.pack('>I', 2) + struct.pack('>HBB', 1, 1, 1) + struct.pack('>HBB', 7, 1, 2)
-        data = (box(b'ftyp', b'avif' + b'\0' * 4 + b'mif1avif') +
-                box(b'meta', b'\0' * 4 + box(b'pitm', b'\0' * 4 + struct.pack('>H', 7)) +
-                    box(b'iprp', box(b'ipco', ispe(100, 100) + ispe(1200, 630)) + box(b'ipma', ipma))))
-        result = inspect_image(data)
-        self.assertEqual((result['width'], result['height']), (1200, 630))
+        for primary, expected in [(1, (100, 100)), (7, (1200, 630))]:
+            with self.subTest(primary=primary):
+                data = (box(b'ftyp', b'avif' + b'\0' * 4 + b'mif1avif') +
+                        box(b'meta', b'\0' * 4 + box(b'pitm', b'\0' * 4 + struct.pack('>H', primary)) +
+                            box(b'iprp', box(b'ipco', ispe(100, 100) + ispe(1200, 630)) + box(b'ipma', ipma))))
+                result = inspect_image(data)
+                self.assertEqual((result['width'], result['height']), expected)
 
     def test_truncated_modern_headers_are_refused_cleanly(self):
         for name, sample in SAMPLES.items():
