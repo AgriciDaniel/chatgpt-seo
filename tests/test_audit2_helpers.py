@@ -109,6 +109,10 @@ class ReservedRegionTests(unittest.TestCase):
         self.assertEqual(self.codes('en-UK'), [('reserved_region_code', 'GB')])
         self.assertEqual(self.codes('en-EU'), [('reserved_region_code', None)])
 
+    def test_region_is_read_after_a_script_code(self):
+        self.assertEqual(self.codes('zh-Hant-UK'), [('reserved_region_code', 'GB')])
+        self.assertEqual(self.codes('zh-Hant-GB'), [])
+
     def test_valid_codes_and_the_ukrainian_language_are_not_reported(self):
         for language in ('en-GB', 'uk', 'uk-UA', 'zh-Hant', 'x-default'):
             with self.subTest(language=language):
