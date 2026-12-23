@@ -18,4 +18,8 @@ remain outside it. Keep secrets and private data out of code, test fixtures,
 issues, and generated archives. Use synthetic examples for regression tests.
 
 Describe the user-visible change and the checks you ran. For privacy and
-security concerns, follow [Support](SUPPORT.md).
+security concerns, follow [Support](SUPPORT.md) and [Security](SECURITY.md).
+
+When you add or change an outside fact, link its source beside it and record
+both in `docs/facts-ledger.json` with the date you read the source.
+`python3 tools/check_facts.py` lists the facts that are due for a new read.

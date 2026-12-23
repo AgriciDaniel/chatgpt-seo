@@ -1,0 +1,189 @@
+{
+  "purpose": "Outside facts this repository relies on. Update read_on only after opening the source again.",
+  "facts": [
+    {
+      "id": "google-ai-eligibility",
+      "fact": "AI features need an indexed, snippet-eligible page and a site included in Search generative AI features.",
+      "file": "plugins/ai-marketing-hub-seo/references/current-search-facts.md",
+      "source": "https://developers.google.com/search/docs/fundamentals/ai-optimization-guide",
+      "read_on": "2026-12-23",
+      "recheck_days": 30
+    },
+    {
+      "id": "google-ai-ignore-list",
+      "fact": "Google lists llms.txt, chunking, AI-only rewriting and inauthentic mentions as things to ignore, and warns on pages made for fan-out queries.",
+      "file": "plugins/ai-marketing-hub-seo/references/search-ai-agentic.md",
+      "source": "https://developers.google.com/search/docs/fundamentals/ai-optimization-guide",
+      "read_on": "2026-12-23",
+      "recheck_days": 30
+    },
+    {
+      "id": "gsc-ai-report",
+      "fact": "The generative AI report has clicks, impressions and CTR by page, country, date and device, without position. Exports write 0 for ~ or -.",
+      "file": "plugins/ai-marketing-hub-seo/references/data-analysis.md",
+      "source": "https://support.google.com/webmasters/answer/16984139",
+      "read_on": "2026-12-23",
+      "recheck_days": 30
+    },
+    {
+      "id": "gsc-ai-insights",
+      "fact": "Query groups and impression share are rolling out in Search Console Insights.",
+      "file": "plugins/ai-marketing-hub-seo/references/data-analysis.md",
+      "source": "https://developers.google.com/search/blog/2026/12/search-generative-ai-insights",
+      "read_on": "2026-12-23",
+      "recheck_days": 30
+    },
+    {
+      "id": "gsc-ai-api",
+      "fact": "The API scope generativeAi has data from May 18, 2026 and returns no position.",
+      "file": "plugins/ai-marketing-hub-seo/references/data-analysis.md",
+      "source": "https://developers.google.com/webmaster-tools/v1/searchanalytics/query",
+      "read_on": "2026-12-23",
+      "recheck_days": 30
+    },
+    {
+      "id": "google-ai-controls",
+      "fact": "Search generative AI control, Google-Extended and snippet rules do different jobs.",
+      "file": "plugins/ai-marketing-hub-seo/references/ai-crawler-controls.md",
+      "source": "https://developers.google.com/search/docs/fundamentals/gen-ai-controls",
+      "read_on": "2026-12-23",
+      "recheck_days": 30
+    },
+    {
+      "id": "google-snippet-rules",
+      "fact": "nosnippet and max-snippet also limit direct input to AI Overviews and AI Mode.",
+      "file": "plugins/ai-marketing-hub-seo/scripts/analyze_html.py",
+      "source": "https://developers.google.com/search/docs/crawling-indexing/robots-meta-tag",
+      "read_on": "2026-12-23",
+      "recheck_days": 90
+    },
+    {
+      "id": "openai-agents",
+      "fact": "OpenAI documents OAI-SearchBot, OAI-AdsBot, GPTBot and ChatGPT-User.",
+      "file": "plugins/ai-marketing-hub-seo/references/ai-crawler-controls.md",
+      "source": "https://developers.openai.com/api/docs/bots",
+      "read_on": "2026-12-23",
+      "recheck_days": 30
+    },
+    {
+      "id": "openai-cloud-browser",
+      "fact": "OpenAI documents firewall allow rules and signed requests for its cloud browser.",
+      "file": "plugins/ai-marketing-hub-seo/references/ai-crawler-controls.md",
+      "source": "https://developers.openai.com/commerce/agent-access",
+      "read_on": "2026-12-23",
+      "recheck_days": 30
+    },
+    {
+      "id": "anthropic-agents",
+      "fact": "Anthropic documents ClaudeBot, Claude-User and Claude-SearchBot.",
+      "file": "plugins/ai-marketing-hub-seo/references/ai-crawler-controls.md",
+      "source": "https://support.claude.com/en/articles/8896518",
+      "read_on": "2026-12-23",
+      "recheck_days": 30
+    },
+    {
+      "id": "perplexity-agents",
+      "fact": "Perplexity documents PerplexityBot and Perplexity-User.",
+      "file": "plugins/ai-marketing-hub-seo/references/ai-crawler-controls.md",
+      "source": "https://docs.perplexity.ai/docs/resources/perplexity-crawlers",
+      "read_on": "2026-12-23",
+      "recheck_days": 30
+    },
+    {
+      "id": "lighthouse-ard",
+      "fact": "Lighthouse looks for ard.json and warns on the older ai-catalog location.",
+      "file": "plugins/ai-marketing-hub-seo/references/search-ai-agentic.md",
+      "source": "https://developer.chrome.com/docs/lighthouse/agentic-browsing/ard",
+      "read_on": "2026-12-23",
+      "recheck_days": 30
+    },
+    {
+      "id": "google-changelog",
+      "fact": "llms.txt has no effect on Google visibility. FAQ rich results ended May 7, 2026.",
+      "file": "plugins/ai-marketing-hub-seo/references/current-search-facts.md",
+      "source": "https://developers.google.com/search/updates",
+      "read_on": "2026-12-23",
+      "recheck_days": 30
+    },
+    {
+      "id": "core-web-vitals",
+      "fact": "Good is LCP 2.5 s, INP 200 ms and CLS 0.1 at the 75th percentile.",
+      "file": "plugins/ai-marketing-hub-seo/references/current-search-facts.md",
+      "source": "https://web.dev/articles/vitals",
+      "read_on": "2026-12-23",
+      "recheck_days": 90
+    },
+    {
+      "id": "indexing-api",
+      "fact": "The Indexing API covers only JobPosting and livestream pages.",
+      "file": "plugins/ai-marketing-hub-seo/references/current-search-facts.md",
+      "source": "https://developers.google.com/search/apis/indexing-api/v3/using-api",
+      "read_on": "2026-12-23",
+      "recheck_days": 90
+    },
+    {
+      "id": "review-incentives",
+      "fact": "Fake or undisclosed incentivized reviews break the review snippet guidelines.",
+      "file": "plugins/ai-marketing-hub-seo/references/schema-decisions.md",
+      "source": "https://developers.google.com/search/docs/appearance/structured-data/review-snippet",
+      "read_on": "2026-12-23",
+      "recheck_days": 90
+    },
+    {
+      "id": "hreflang-regions",
+      "fact": "Google ignores UK, EU and UN as hreflang regions.",
+      "file": "plugins/ai-marketing-hub-seo/scripts/validate_hreflang.py",
+      "source": "https://developers.google.com/search/docs/specialty/international/localized-versions",
+      "read_on": "2026-12-23",
+      "recheck_days": 90
+    },
+    {
+      "id": "sitemap-dates",
+      "fact": "lastmod uses W3C Datetime, which allows YYYY and YYYY-MM.",
+      "file": "plugins/ai-marketing-hub-seo/scripts/validate_sitemap.py",
+      "source": "https://www.w3.org/TR/NOTE-datetime",
+      "read_on": "2026-12-23",
+      "recheck_days": 365
+    },
+    {
+      "id": "webp-container",
+      "fact": "WebP stores the canvas size in the VP8X, VP8L or VP8 header.",
+      "file": "plugins/ai-marketing-hub-seo/scripts/inspect_image.py",
+      "source": "https://developers.google.com/speed/webp/docs/riff_container",
+      "read_on": "2026-12-23",
+      "recheck_days": 365
+    },
+    {
+      "id": "scheduled-tasks",
+      "fact": "A scheduled task in a chat returns to that chat and keeps no local folder.",
+      "file": "plugins/ai-marketing-hub-seo/assets/weekly-check-prompt.md",
+      "source": "https://learn.chatgpt.com/docs/automations",
+      "read_on": "2026-12-23",
+      "recheck_days": 30
+    },
+    {
+      "id": "plugin-import",
+      "fact": "Personal ZIP import uses Add ZIP file on the web, and copies get no updates.",
+      "file": "docs/INSTALL.md",
+      "source": "https://help.openai.com/en/articles/20001256-plugins-in-chatgpt-and-codex",
+      "read_on": "2026-12-23",
+      "recheck_days": 30
+    },
+    {
+      "id": "plugin-directory-limit",
+      "fact": "Public skills-only submissions are limited to selected publishers.",
+      "file": "docs/SUBMISSION.md",
+      "source": "https://help.openai.com/en/articles/20001256-plugins-in-chatgpt-and-codex",
+      "read_on": "2026-12-23",
+      "recheck_days": 30
+    },
+    {
+      "id": "chatgpt-reasoning-level",
+      "fact": "File work and the built-in browser need Medium reasoning or higher.",
+      "file": "docs/INSTALL.md",
+      "source": "https://learn.chatgpt.com/docs/whats-new/chat-and-work",
+      "read_on": "2026-12-23",
+      "recheck_days": 30
+    }
+  ]
+}

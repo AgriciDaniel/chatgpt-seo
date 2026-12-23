@@ -1,0 +1,32 @@
+name: Fact recheck
+on:
+  schedule:
+    - cron: '0 7 * * 1'
+  workflow_dispatch:
+permissions:
+  contents: read
+  issues: write
+jobs:
+  recheck:
+    if: github.repository == 'AgriciDaniel/chatgpt-seo'
+    runs-on: ubuntu-latest
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+      TITLE: Recheck outside facts
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6.3.0
+        with:
+          python-version: '3.11'
+      - name: Open or update one issue when facts are due
+        run: |
+          python3 tools/check_facts.py > due.md
+          if [ ! -s due.md ]; then echo "No fact is due."; exit 0; fi
+          number=$(gh issue list --state open --author app/github-actions --limit 200 --json number,title \
+            --jq 'map(select(.title == env.TITLE)) | .[0].number // empty')
+          if [ -n "$number" ]; then
+            gh issue edit "$number" --body-file due.md
+          else
+            gh issue create --title "$TITLE" --body-file due.md
+          fi
