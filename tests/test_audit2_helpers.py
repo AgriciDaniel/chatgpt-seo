@@ -61,6 +61,47 @@ class ModernImageHeaderTests(unittest.TestCase):
                 result = inspect_image(data)
                 self.assertEqual((result['width'], result['height']), expected)
 
+    def avif(self, primary=1, index=1, count=1, wide=False, long_ids=False, brand=b'avif', others=b'',
+             meta_box=box):
+        """Build a header whose item `primary` links property `index`; only that property is 1200 x 630."""
+        def ispe(width, height):
+            return box(b'ispe', b'\0' * 4 + struct.pack('>II', width, height))
+        ids = '>I' if long_ids else '>H'
+        properties = b''.join(ispe(1200, 630) if n == index else ispe(n, n) for n in range(1, count + 1))
+        link = struct.pack('>H', 0x8000 | index) if wide else bytes([0x80 | index])
+        ipma = (bytes([long_ids, 0, 0, wide]) + struct.pack('>I', 1) + struct.pack(ids, primary) + b'\1' + link)
+        pitm = bytes([long_ids, 0, 0, 0]) + struct.pack(ids, primary)
+        return (box(b'ftyp', brand + b'\0' * 4 + others) +
+                meta_box(b'meta', b'\0' * 4 + box(b'pitm', pitm) +
+                         box(b'iprp', box(b'ipco', properties) + box(b'ipma', ipma))))
+
+    def test_avif_layout_variants(self):
+        # Layouts from the ISO media box format: wide links, 32-bit ids, 64-bit and open-ended box sizes.
+        cases = {
+            'essential flag': self.avif(index=3, count=3),
+            'property index above 255': self.avif(index=300, count=300, wide=True),
+            '32-bit item id': self.avif(primary=70001, long_ids=True),
+            '64-bit box size': self.avif(meta_box=lambda kind, payload: struct.pack('>I', 1) + kind +
+                                         struct.pack('>Q', 16 + len(payload)) + payload),
+            'box to end of file': self.avif(meta_box=lambda kind, payload: b'\0' * 4 + kind + payload),
+            'compatible brand only': self.avif(brand=b'mif1', others=b'miafavif'),
+        }
+        for name, data in cases.items():
+            with self.subTest(name=name):
+                result = inspect_image(data)
+                self.assertEqual((result['format'], result['width'], result['height']), ('AVIF', 1200, 630))
+
+    def test_other_media_files_are_not_taken_for_avif(self):
+        with self.assertRaisesRegex(ValueError, 'Supported headers'):
+            inspect_image(self.avif(brand=b'heic', others=b'mif1heic'))
+
+    def test_webp_scale_bits_are_not_part_of_the_size(self):
+        data = bytearray(SAMPLES['webp_lossy'][-1])
+        data[27] |= 0x40
+        data[29] |= 0x80
+        result = inspect_image(bytes(data))
+        self.assertEqual((result['width'], result['height']), (23, 17))
+
     def test_truncated_modern_headers_are_refused_cleanly(self):
         for name, sample in SAMPLES.items():
             data = sample[-1]
