@@ -68,6 +68,26 @@ class ReleaseNoteTests(unittest.TestCase):
         if published != current:
             self.assertNotIn('unchanged', note.lower())
 
+    def test_release_note_counts_the_changed_commands(self):
+        package = BASE / 'plugins/ai-marketing-hub-seo'
+        manifest = json.loads((package / 'plugin.json').read_text())
+        note = manifest['extensions']['com.openai']['publication']['release_notes']
+        claim = re.search(r'(\w+) of the (\w+) offline commands changed', note)
+        if not claim:
+            self.skipTest('The release note does not count changed commands')
+        commands = {f'scripts/{p.name}': hashlib.sha256(p.read_bytes()).hexdigest()
+                    for p in (package / 'scripts').glob('*.py') if "__name__ == '__main__'" in p.read_text()}
+        # Newest published ZIP with other commands: the last release, before and after a new build.
+        inventories = sorted((BASE / 'downloads').glob('*.inventory.json'), reverse=True, key=lambda p: [
+            int(x) for x in re.search(r'(\d+)\.(\d+)\.(\d+)\.inventory', p.name).groups()])
+        for path in inventories:
+            published = {x['path']: x['sha256'] for x in json.loads(path.read_text())['files']}
+            changed = sum(published.get(name) != digest for name, digest in commands.items())
+            if changed:
+                break
+        words = 'zero one two three four five six seven eight nine ten eleven twelve'.split()
+        self.assertEqual([x.lower() for x in claim.groups()], [words[changed], words[len(commands)]])
+
 
 if __name__ == '__main__':
     unittest.main()
