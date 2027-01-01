@@ -31,6 +31,17 @@ Open a quest, copy its prompt, and bring your evidence to ChatGPT.
 
 </details>
 
+<!-- partner:dataforseo start -->
+<p align="center">
+  <a href="https://l.dataforseo.com/4wk8EMo"><picture>
+    <source media="(max-width: 540px)" srcset=".github/partner/dataforseo-card-phone.svg" />
+    <img src=".github/partner/dataforseo-card.svg" width="1200" alt="DataForSEO, official SEO data partner, paid partnership. The SEO data API you can use with Claude SEO. Pay as you go. Get API key." />
+  </picture></a><br />
+  <sub>Paid partnership with DataForSEO</sub>
+  <br /><sub>Using Claude SEO? <a href="https://github.com/AgriciDaniel/claude-seo/blob/main/extensions/dataforseo/README.md">DataForSEO setup guide</a></sub>
+</p>
+<!-- partner:dataforseo end -->
+
 # chatgpt-seo
 
 **Turn a page, draft, or SEO export into a sourced fix plan inside ChatGPT.**
