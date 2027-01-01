@@ -1,4 +1,4 @@
 interface:
   display_name: "Agent readiness"
-  short_description: "Agent readiness with evidence and next actions"
-  default_prompt: "Use $seo-agentic to help with my agent readiness task."
+  short_description: "Check if AI agents can use a site"
+  default_prompt: "Check whether an AI agent could complete a booking on my site, and list what blocks it."

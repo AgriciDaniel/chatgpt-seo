@@ -1,4 +1,4 @@
 interface:
   display_name: "SEO strategy"
-  short_description: "SEO strategy with evidence and next actions"
-  default_prompt: "Use $seo-plan to help with my seo strategy task."
+  short_description: "Build an SEO roadmap"
+  default_prompt: "Build a three month SEO plan for my business, with the resources I describe."

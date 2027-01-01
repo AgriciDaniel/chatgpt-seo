@@ -1,18 +1,30 @@
 # Search facts and refresh points
 
-Checked on 2026-10-13. Reopen the relevant primary source before making a
+Sources read on 2026-12-23. Reopen the relevant primary source before making a
 date-sensitive eligibility, policy, API, or vendor claim. These notes are a
 baseline for the workflows, not a guarantee that documentation stays fixed.
 
 ## Google AI search
 
 Google's guidance keeps ordinary SEO fundamentals relevant to AI Overviews and
-AI Mode. A supporting page must be indexed and eligible for a Search snippet.
-No special AI markup is required, and eligibility does not guarantee inclusion.
-Search Console includes these features in overall Web search reporting. Do not
-claim to isolate AI Overview traffic from an ordinary GSC export.
+AI Mode. A supporting page must be indexed and eligible for a Search snippet,
+and the site must be included in Search generative AI features in Search
+Console. No special AI markup is required, and eligibility does not guarantee
+inclusion.
 
-Source: [AI features and your website](https://developers.google.com/search/docs/appearance/ai-features).
+Source, read 2026-12-23: [AI optimization guide](https://developers.google.com/search/docs/fundamentals/ai-optimization-guide).
+It replaced the "AI features and your website" page on December 2, 2026.
+
+Search Console has a separate generative AI performance report for AI Overviews
+and AI Mode, open to all properties since August 31, 2026. It shows clicks,
+impressions and CTR by page, country, date and device. It has no query list and
+no position. The overall Web report still includes these features, so an
+ordinary export cannot isolate AI Overview traffic. The two AI features are not
+shown apart from each other.
+
+Sources, read 2026-12-23:
+[generative AI performance report](https://support.google.com/webmasters/answer/16984139)
+and [Search Analytics API](https://developers.google.com/webmaster-tools/v1/searchanalytics/query).
 
 Google's June 15, 2026 changelog says llms.txt files do not positively or
 negatively affect Google visibility or rankings. Their presence can be
@@ -53,7 +65,7 @@ For current requirements, open the page that matches the task:
 - [Sitemap guidance](https://developers.google.com/search/docs/crawling-indexing/sitemaps/build-sitemap)
 - [Localized page versions](https://developers.google.com/search/docs/specialty/international/localized-versions)
 - [Product structured data](https://developers.google.com/search/docs/appearance/structured-data/product)
-- [OpenAI crawler roles](https://platform.openai.com/docs/bots)
+- [OpenAI crawler roles](https://developers.openai.com/api/docs/bots)
 
 Title and description lengths are editorial previews, not hard ranking limits.
 Word counts, keyword density, and uniqueness percentages are diagnostics only.

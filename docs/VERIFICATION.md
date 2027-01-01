@@ -26,7 +26,27 @@ backend and a real local Git repository. Two independent ZIP builds produced ide
 commands and two shared Python modules are byte-identical to the earlier public
 candidate. The rollout tests do not perform public GitHub writes.
 
-## Current 0.2.16 verification
+## Limits of the October host test
+
+The 0.2.16 host test below ran on 19 October 2026 in ChatGPT Work desktop. On
+14 December 2026 OpenAI began merging Work into normal chats
+([Chat and Work](https://learn.chatgpt.com/docs/whats-new/chat-and-work), read
+23 December 2026). The merged product has not been tested with this plugin.
+SEO-pro 0.3.0 has local tests only.
+
+## 0.3.0 local checks
+
+SEO-pro 0.3.0 has not been tested in ChatGPT. There is no acceptance record for
+it, and the 0.2.16 record does not cover it: skills, references and five of the
+nine offline commands changed.
+
+On 24 December 2026, 194 local tests passed and the package validator reported
+no errors. Python 3.11 and Python 3.15 built identical ZIPs, checksums and
+inventories, and the files in `downloads/` match that build. No real Search
+Console generative AI export was available, so its tests use synthetic files.
+The weekly fact recheck job has not run on GitHub.
+
+## 0.2.16 verification
 
 On 19 October 2026, 133 local tests passed. Python 3.11 with standard zlib and
 Python 3.14 with zlib-ng produced identical stored-entry ZIPs. The public
@@ -46,7 +66,7 @@ image creation returned an actual artifact. A reference-image edit returned
 artifacts but failed exact color and geometry preservation after a correction.
 This is a known native-generation limitation, not a passed pixel-exact edit.
 
-The current README was inspected at desktop and 390 by 844 CSS pixels. Images
+The README of that date was inspected at desktop and 390 by 844 CSS pixels. Images
 loaded, cards stacked, and the mobile document width was 377 pixels without
 horizontal page overflow. Physical mobile remains untested. Completion of the
 host-generated audit archive download was not confirmed through the browser
@@ -63,7 +83,7 @@ private test evidence are kept outside the public repository.
 
 Earlier private-host behavior tests and a bounded live-site audit were recorded
 for previous versions. They are not counted as fresh acceptance of 0.2.16.
-The current release retains offline analysis implementations and adds explicit
+Version 0.2.16 retains offline analysis implementations and adds explicit
 supporting-resource fallback guidance after a reproduced host-reader failure.
 
 Physical mobile behavior, every host/tool combination, and OpenAI review are
@@ -80,7 +100,9 @@ URL redirects here, and all seven reviewed issues and twenty PRs are closed
 with one migration comment each. PRs were closed without merging. Repository
 identity and public visibility were preserved.
 
-The product remains pending public directory submission. Developer verification,
+The product has not been submitted to the public directory. OpenAI limits public
+skills-only submissions to selected publishers; see
+[submission preparation](SUBMISSION.md). Developer verification,
 OpenAI skill scans, policy attestations, and review approval remain separate
 portal requirements.
 

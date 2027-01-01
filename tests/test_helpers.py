@@ -1,5 +1,6 @@
 import copy
 import json
+import re
 import sys
 import unittest
 from pathlib import Path
@@ -282,7 +283,6 @@ class GSCTests(unittest.TestCase):
                      'page,clicks,impressions,position\na,1,10,1e999999\n',
                      'page,clicks,impressions,position\na,-1,10,3\n',
                      'page,clicks,impressions,position\na,1,0,3\n',
-                     'page,clicks,impressions,position\na,1,10,0\n',
                      'page,clicks,impressions,position\na,1,10\n']:
             with self.subTest(text=text), self.assertRaises(ValueError):
                 analyze_gsc_csv(text)
@@ -298,6 +298,55 @@ class GSCTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             analyze_gsc_csv('page,clicks,impressions,position\na,1,"1,5",3\n')
 
+    # The next tests use synthetic files built from Google's written description,
+    # not from a real account export. Real headers may differ, also by language.
+    # Metrics, dimensions and "~ or - ... will be zeros in the downloaded data":
+    # https://support.google.com/webmasters/answer/16984139 (read 2026-12-23).
+    def test_described_generative_ai_report_without_position_is_accepted(self):
+        for header, dimension in [('Pages', 'page'), ('Countries', 'country'), ('Devices', 'device')]:
+            with self.subTest(header=header):
+                r = analyze_gsc_csv(header + ',Clicks,Impressions,CTR\na,3,60,5%\nb,0,40,0%\n')
+                self.assertEqual(r['dimensions'], [dimension])
+                self.assertEqual(r['totals'], {'clicks': 3, 'impressions': 100, 'ctr_percent': 3.0,
+                                              'impression_weighted_position': None})
+                self.assertEqual([row['position'] for row in r['rows']], [None, None])
+                self.assertEqual(r['position_coverage'], {'column_present': False, 'impressions_with_position': 0,
+                                                          'rows_with_impressions_but_no_position': 2})
+
+    def test_exported_zero_position_is_unavailable_and_does_not_lower_the_average(self):
+        r = analyze_gsc_csv('page,clicks,impressions,position\na,1,10,0\nb,1,30,8\nc,0,0,0\n')
+        self.assertEqual([row['position'] for row in r['rows']], [None, 8.0, None])
+        self.assertEqual(r['totals']['impressions'], 40)
+        self.assertEqual(r['totals']['impression_weighted_position'], 8.0)
+        self.assertEqual(r['position_coverage'], {'column_present': True, 'impressions_with_position': 30,
+                                                  'rows_with_impressions_but_no_position': 1})
+
+    # These header names are examples of unknown spellings, not documented Google headers.
+    def test_unknown_position_like_header_is_refused_and_named(self):
+        for header in ['Avg. position', 'Avg position', 'posizione', 'Posici\u00f3n media', 'Average Position (PT)']:
+            with self.subTest(header=header), self.assertRaisesRegex(ValueError, re.escape(header) + '.*rename'):
+                analyze_gsc_csv(f'page,clicks,impressions,{header}\na,1,10,3\n')
+
+    def test_other_unknown_columns_are_listed_and_leave_position_unknown(self):
+        r = analyze_gsc_csv('page,clicks,impressions,CTR,Rang,Notes\na,1,10,10%,3,x\n')
+        self.assertEqual(r['ignored_columns'], ['Rang', 'Notes'])
+        self.assertIsNone(r['position_coverage']['column_present'])
+        self.assertIsNone(r['rows'][0]['position'])
+        r = analyze_gsc_csv('page,clicks,impressions,position,Position change\na,1,10,3,1\n')
+        self.assertEqual(r['ignored_columns'], ['Position change'])
+        self.assertTrue(r['position_coverage']['column_present'])
+
+    def test_known_columns_are_not_reported_as_ignored(self):
+        for header in ['Pages,Clicks,Impressions,CTR', 'Top pages,Clicks,Impressions,CTR,Position',
+                       'Positive reviews page,page,clicks,impressions,position']:
+            with self.subTest(header=header):
+                count = header.count(',') + 1
+                r = analyze_gsc_csv(header + '\n' + ','.join(str(n) for n in range(count, 0, -1)) + '\n')
+                self.assertEqual(r['ignored_columns'], [x for x in header.split(',') if x.startswith('Positive')])
+
+    def test_period_comparison_is_refused_with_a_next_step(self):
+        with self.assertRaisesRegex(ValueError, 'one file per period'):
+            analyze_gsc_csv('page,clicks period one,clicks period two\na,1,2\n')
 
 
 class GSCMetadataTests(unittest.TestCase):

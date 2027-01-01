@@ -1,4 +1,4 @@
 interface:
   display_name: "Website SEO audit"
-  short_description: "Website SEO audit with evidence and next actions"
-  default_prompt: "Use $seo-audit to help with my website seo audit task."
+  short_description: "Audit a whole site and rank the fixes"
+  default_prompt: "Audit my website for SEO and give me the five fixes that matter most, with evidence."

@@ -18,7 +18,14 @@ def name(tag):
 
 
 def valid_date(value):
+    """W3C Datetime, which also allows YYYY and YYYY-MM.
+
+    https://www.w3.org/TR/NOTE-datetime (read 2026-12-23)
+    """
     try:
+        if re.fullmatch(r'\d{4}(?:-\d{2})?', value):
+            date.fromisoformat((value + '-01-01')[:10])
+            return True
         if re.fullmatch(r'\d{4}-\d{2}-\d{2}', value):
             date.fromisoformat(value)
             return True

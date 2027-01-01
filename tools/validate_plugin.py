@@ -245,11 +245,21 @@ def validate(root=DEFAULT_ROOT, public=False, acceptance_path=None):
             errors.append(f'{skill.parent.name}: skill name/folder mismatch')
         if not isinstance(header.get('description'), str) or not header['description'].strip():
             errors.append(f'{skill.parent.name}: missing description')
+        elif len(header['description']) > 1024:
+            errors.append(f'{skill.parent.name}: description exceeds 1024 characters')
         if any(x in text for x in ('${CLAUDE_PLUGIN_ROOT}', 'claude-seo run', 'Task tool', 'maxTurns:')):
             errors.append(f'{skill.parent.name}: unresolved source-runtime assumption')
         ui = skill.parent / 'agents/openai.yaml'
         if not ui.exists():
             errors.append(f'{skill.parent.name}: missing skill UI metadata')
+            continue
+        card = ui.read_text()
+        for field in ('display_name', 'short_description', 'default_prompt'):
+            match = re.search(rf'^  {field}: "([^"\\]*)"$', card, re.M)
+            if not match or not match.group(1).strip():
+                errors.append(f'{skill.parent.name}: skill card needs a quoted, nonempty {field}')
+            elif field == 'default_prompt' and re.search(r'[$@]', match.group(1)):
+                errors.append(f'{skill.parent.name}: skill card prompt must not mention a skill with $ or @')
     if len(names) != len(set(names)):
         errors.append('Duplicate skill names')
     local_modules = {p.stem for p in (root / 'scripts').glob('*.py')}
@@ -279,8 +289,8 @@ def validate(root=DEFAULT_ROOT, public=False, acceptance_path=None):
         except UnicodeError:
             errors.append(f'Package text is not UTF-8: {relative}')
             continue
-        if '\u2014' in value:
-            errors.append(f'Em dash in authored package file: {relative}')
+        if re.search('[\u2013\u2014]', value):
+            errors.append(f'Em or en dash in authored package file: {relative}')
         if path.suffix == '.md':
             for target in re.findall(r'\]\(([^)]+)\)', value):
                 if target.startswith(('https://', 'http://', '#')):

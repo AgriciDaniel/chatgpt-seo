@@ -47,7 +47,7 @@ percentages cannot establish quality. Consider consolidating pages when the
 same task is genuinely served, preserving important existing contracts.
 
 Use [page-type briefs](page-type-briefs.md) for section decisions and
-[backlinks and clustering](backlinks-clusters.md) for architecture. Optional
+[clustering](clustering.md) for architecture. Optional
 editorial scores must identify the assessed rubric and unknown dimensions.
 Use the package health score only under its separate evidence gates.
 

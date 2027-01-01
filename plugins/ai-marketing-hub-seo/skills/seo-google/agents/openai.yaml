@@ -1,4 +1,4 @@
 interface:
   display_name: "Google search data"
-  short_description: "Google search data with evidence and next actions"
-  default_prompt: "Use $seo-google to help with my google search data task."
+  short_description: "Read a Search Console export"
+  default_prompt: "Read this Search Console export and show me which pages to work on first."

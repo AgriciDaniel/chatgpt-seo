@@ -14,7 +14,7 @@ Offline helpers process selected files with Python's standard library:
 `compare_snapshots.py`, `analyze_crawl.py`, `validate_hreflang.py`,
 `inspect_image.py`, and `validate_structured_data.py`. They do not fetch URLs or
 contact providers. Detailed decision references and reusable worksheets support
-the workflows. FLOW preserves all 41 source routes in a normalized library.
+the workflows. FLOW preserves all 41 source routes in a route catalog.
 
 Requested raster images use ChatGPT's integrated image generation/editing tool
 when available, with reference-image, transparency and delivery checks.

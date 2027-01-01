@@ -48,7 +48,7 @@ authenticate review evidence or establish rich-result eligibility.
 
 ## Image metadata
 
-[inspect_image.py](../scripts/inspect_image.py) reads selected PNG/JPEG/GIF
+[inspect_image.py](../scripts/inspect_image.py) reads selected PNG/JPEG/GIF/WebP/AVIF
 headers and actual file bytes. Unsupported formats need a suitable host tool.
 It does not decode pixels, optimize files or establish transparency of actual
 pixels. Use native generation/editing for requested raster creation.

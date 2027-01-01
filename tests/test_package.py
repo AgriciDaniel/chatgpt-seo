@@ -83,6 +83,18 @@ class PackageTests(unittest.TestCase):
             path.write_text(path.read_text() + '\n[Missing](../../references/absent.md)\n')
             self.assertFalse(validate(root)['valid'])
 
+    def test_weak_skill_metadata_and_en_dashes_are_rejected(self):
+        changes = [('skills/seo/SKILL.md', 'description: "', 'description: "' + 'x' * 1100, 'exceeds 1024'),
+                   ('skills/seo/agents/openai.yaml', 'default_prompt: "', 'default_prompt: "Use $seo. ', 'must not mention'),
+                   ('skills/seo/agents/openai.yaml', '  short_description: ', '  other: ', 'nonempty short_description'),
+                   ('references/scoring.md', '# ', '# \u2013 ', 'en dash')]
+        for name, old, new, message in changes:
+            with self.subTest(message=message), tempfile.TemporaryDirectory() as temporary:
+                root = self.copy_package(temporary)
+                path = root / name
+                path.write_text(path.read_text().replace(old, new, 1))
+                self.assertTrue(any(message in x for x in validate(root)['errors']))
+
     def test_symlink_is_rejected(self):
         with tempfile.TemporaryDirectory() as temporary:
             root = self.copy_package(temporary)

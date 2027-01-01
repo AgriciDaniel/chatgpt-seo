@@ -32,6 +32,37 @@ with stable impressions, query/page intent mismatches, device-specific losses,
 and duplicate targets competing for the same task. The interpretation depends
 on current source and page evidence; none is automatically an algorithm penalty.
 
+## Generative AI report
+
+Search Console reports AI Overviews and AI Mode together in their own report.
+Sources, all read 2026-12-23, are linked under each fact.
+
+- Metrics are clicks, impressions and CTR, by page, country, date or device.
+  There is no query list and no position. Report position as unavailable. A
+  page table and the chart total can differ, because pages are counted by page
+  and the chart by property.
+  ([report help](https://support.google.com/webmasters/answer/16984139))
+- The file does not say which report it came from. Ask, or record it as
+  unknown. Do not add this report to the overall Web report, which already
+  includes these features.
+- Exports write 0 where the report shows "~" or "-". Do not read such a 0 as a
+  measured zero without checking the report.
+- In Search Console Insights, query groups gather similar queries. Impression
+  share is the part of AI responses for a group that linked to the property. It
+  is a range of 20 points, shown only for groups with more than 100
+  impressions, and the card is still rolling out to a subset of properties.
+  Quote the range, not one number.
+  ([December 2026 post](https://developers.google.com/search/blog/2026/12/search-generative-ai-insights))
+- The API returns this data with `scope: "generativeAi"`, from May 18, 2026
+  onward, without position.
+  ([API reference](https://developers.google.com/webmaster-tools/v1/searchanalytics/query))
+- No report can mean too few AI impressions, or a property that was excluded
+  from Search generative AI features. Check that setting first.
+
+Useful checks: pages with a high CTR and what they share, pages that keep their
+impressions between two equal periods, and important query groups with a low
+impression share. These are leads for review, not proof of a cause.
+
 ## Analytics and conversions
 
 GSC clicks, GA4 sessions and users are different measures. Keep their scopes,

@@ -1,4 +1,4 @@
 interface:
   display_name: "Image SEO"
-  short_description: "Image SEO with evidence and next actions"
-  default_prompt: "Use $seo-images to help with my image seo task."
+  short_description: "Improve image search and speed"
+  default_prompt: "Review the images on this page for alt text, file size and search value."
